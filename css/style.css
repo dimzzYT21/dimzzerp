@@ -1,0 +1,531 @@
+/* DimzzERP Custom Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --sidebar-bg: #0b1a48;
+  --sidebar-active: #2563eb;
+  --sidebar-hover: #1e3a8a;
+  --sidebar-text: #94a9d6;
+  --sidebar-text-active: #ffffff;
+  
+  --bg-app: #f4f7fc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  
+  --color-orange-start: #ff7e1d;
+  --color-orange-end: #ff9d42;
+  --color-dark-start: #1c222e;
+  --color-dark-end: #10141c;
+  --color-green-start: #0ea571;
+  --color-green-end: #10b981;
+  --color-blue-card: #2f65e8;
+}
+
+.dark {
+  --bg-app: #0b0f19;
+  --card-bg: #131b2e;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #1e293b;
+  --sidebar-bg: #070d1e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Sidebar Custom Styling (matching image) */
+.dimzz-sidebar {
+  background-color: var(--sidebar-bg);
+  transition: all 0.25s ease-in-out;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.dimzz-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--sidebar-text);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.dimzz-nav-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dimzz-nav-btn.active {
+  background-color: var(--sidebar-active);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.dimzz-nav-btn .tooltip {
+  visibility: hidden;
+  position: absolute;
+  left: 64px;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dimzz-nav-btn:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Card Styling */
+.dimzz-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dimzz-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Hero Metric Cards (Image layout) */
+.hero-card-orange {
+  background: linear-gradient(135deg, #ff7a18 0%, #ff9e40 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(255, 122, 24, 0.3);
+}
+
+.hero-card-dark {
+  background: linear-gradient(135deg, #1f2530 0%, #11151e 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(17, 21, 30, 0.35);
+}
+
+.hero-card-green {
+  background: linear-gradient(135deg, #0ba36f 0%, #10b981 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+}
+
+.hero-wave-bg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Blue Welcome Widget Card */
+.welcome-widget-card {
+  background: linear-gradient(145deg, #2b61ea 0%, #1e4ec9 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(43, 97, 234, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.checklist-pill {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+
+.checklist-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Quick Trade Widget Button */
+.btn-quick-exchange {
+  background-color: #10b981;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-quick-exchange:hover {
+  background-color: #059669;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* Donut Chart Center Text */
+.donut-center-text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.badge-success {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.badge-warning {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-danger {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-info {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-purple {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.dark .badge-success { background: #064e3b; color: #a7f3d0; }
+.dark .badge-warning { background: #78350f; color: #fde68a; }
+.dark .badge-danger { background: #7f1d1d; color: #fca5a5; }
+.dark .badge-info { background: #0c4a6e; color: #bae6fd; }
+.dark .badge-purple { background: #4c1d95; color: #ddd6fe; }
+
+/* Table styling */
+.dimzz-table th {
+  background-color: rgba(241, 245, 249, 0.6);
+  color: #64748b;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark .dimzz-table th {
+  background-color: rgba(30, 41, 59, 0.6);
+  color: #94a3b8;
+}
+
+.dimzz-table td {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.dimzz-table tr:hover td {
+  background-color: rgba(248, 250, 252, 0.8);
+}
+
+.dark .dimzz-table tr:hover td {
+  background-color: rgba(30, 41, 59, 0.4);
+}
+
+/* Modal backdrop animation */
+.modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Print Invoice Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice, #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Mobile Bottom Navigation */
+@media (max-width: 768px) {
+  .dimzz-sidebar {
+    display: none;
+  }
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: var(--sidebar-bg);
+    z-index: 50;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 12px;
+  }
+  .main-content-wrapper {
+    padding-bottom: 80px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+/* ========================================================================== */
+/* CONSUMER LANDING PAGE & 12-CRYPTO CARD STYLES (Identik Screenshot Qash/Qkit) */
+/* ========================================================================== */
+
+.crypto-card-base {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  min-height: 180px;
+  padding: 22px 24px;
+  color: #ffffff;
+  display: flex;
+  flex-col: column;
+  justify-content: space-between;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  user-select: none;
+}
+
+.crypto-card-base:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.22);
+}
+
+/* 12 Gradients matching image media_1793694295716_e5e7d29e.png */
+.crypto-card-1 {
+  background: linear-gradient(135deg, #f7931a 0%, #e67e22 100%);
+  box-shadow: 0 12px 28px -6px rgba(247, 147, 26, 0.38);
+}
+.crypto-card-2 {
+  background: linear-gradient(135deg, #24292e 0%, #16181b 100%);
+  box-shadow: 0 12px 28px -6px rgba(22, 24, 27, 0.45);
+}
+.crypto-card-3 {
+  background: linear-gradient(135deg, #1fa97c 0%, #11815b 100%);
+  box-shadow: 0 12px 28px -6px rgba(31, 169, 124, 0.38);
+}
+.crypto-card-4 {
+  background: linear-gradient(135deg, #2b74d9 0%, #1752a7 100%);
+  box-shadow: 0 12px 28px -6px rgba(43, 116, 217, 0.38);
+}
+.crypto-card-5 {
+  background: linear-gradient(135deg, #7c8899 0%, #525c6a 100%);
+  box-shadow: 0 12px 28px -6px rgba(124, 136, 153, 0.35);
+}
+.crypto-card-6 {
+  background: linear-gradient(135deg, #00a4a6 0%, #007780 100%);
+  box-shadow: 0 12px 28px -6px rgba(0, 164, 166, 0.38);
+}
+.crypto-card-7 {
+  background: linear-gradient(135deg, #1c1d22 0%, #0d0e10 100%);
+  box-shadow: 0 12px 28px -6px rgba(13, 14, 16, 0.45);
+}
+.crypto-card-8 {
+  background: linear-gradient(135deg, #ff6600 0%, #d84e00 100%);
+  box-shadow: 0 12px 28px -6px rgba(255, 102, 0, 0.38);
+}
+.crypto-card-9 {
+  background: linear-gradient(135deg, #8ecc00 0%, #6da100 100%);
+  box-shadow: 0 12px 28px -6px rgba(142, 204, 0, 0.38);
+}
+.crypto-card-10 {
+  background: linear-gradient(135deg, #1fb976 0%, #108e56 100%);
+  box-shadow: 0 12px 28px -6px rgba(31, 185, 118, 0.38);
+}
+.crypto-card-11 {
+  background: linear-gradient(135deg, #5bbf32 0%, #3a931a 100%);
+  box-shadow: 0 12px 28px -6px rgba(91, 191, 50, 0.38);
+}
+.crypto-card-12 {
+  background: linear-gradient(135deg, #008ee6 0%, #005bb0 100%);
+  box-shadow: 0 12px 28px -6px rgba(0, 142, 230, 0.38);
+}
+
+/* Mountain silhouette wave background across cards */
+.crypto-wave-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 95px;
+  pointer-events: none;
+  opacity: 0.88;
+  z-index: 1;
+}
+
+.crypto-content-layer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Glass button inside cards */
+.btn-card-order {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-card-order:hover {
+  background: rgba(255, 255, 255, 0.38);
+  transform: scale(1.04);
+}
+
+.btn-card-order:active {
+  transform: scale(0.96);
+}
+
+/* Floating Consumer Cart Badge */
+.consumer-cart-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  z-index: 45;
+  transition: all 0.25s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.consumer-cart-pill:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.55);
+}
+
+/* Category Filter Pill */
+.category-filter-btn {
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.category-filter-btn:hover {
+  color: var(--text-primary);
+  border-color: #2563eb;
+}
+
+.category-filter-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+

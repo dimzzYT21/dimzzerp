@@ -1,0 +1,19 @@
+{
+  "name": "dimzzerp",
+  "version": "1.0.0",
+  "description": "DimzzERP - Web App Mini ERP & POS Bisnis (Pencatatan Pembelian, Penjualan, Stok, HPP, Invoice PDF, Laba Rugi, Neraca, CRM & Google Sheets Sync)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "erp",
+    "pos",
+    "accounting",
+    "inventory",
+    "google-sheets",
+    "invoicing"
+  ],
+  "author": "DimzzERP Team",
+  "license": "MIT"
+}
