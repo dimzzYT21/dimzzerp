@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "cleanUrls": true,
+  "cleanUrls": false,
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|css/|core/|modules/|.*\\..*).*)",
+      "source": "/((?!assets/|css/|core/|modules/|google-apps-script/|api/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],
@@ -14,6 +15,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(index\\.html|)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(core|modules|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
         }
       ]
     },

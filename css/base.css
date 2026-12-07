@@ -297,11 +297,38 @@ body {
   background-color: rgba(30, 41, 59, 0.4);
 }
 
-/* Modal backdrop animation */
+/* Modal backdrop animation & explicit z-index stacking (aman di Vercel/GitHub tanpa tunggu Tailwind CDN) */
 .modal-backdrop {
   background-color: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(4px);
   transition: opacity 0.2s ease-in-out;
+}
+
+#modal-user-profile,
+#modal-pos-checkout,
+#modal-product,
+#modal-stock-opname,
+#modal-purchase,
+#modal-expense,
+#modal-customer,
+#modal-user {
+  z-index: 60 !important;
+}
+
+#modal-invoice-preview {
+  z-index: 62 !important;
+}
+
+#modal-consumer-checkout {
+  z-index: 65 !important;
+}
+
+#modal-logout-confirm {
+  z-index: 70 !important;
+}
+
+#modal-app-alert {
+  z-index: 75 !important;
 }
 
 /* Print-only helper (hidden on screen, visible on print) */

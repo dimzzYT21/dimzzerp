@@ -103,7 +103,20 @@ class GoogleSheetsSync {
     return clean;
   }
 
+  _isLocalNodeServer() {
+    const h = window.location.hostname || '';
+    return (
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h.endsWith('.devtunnels.ms') ||
+      /^192\.168\./.test(h) ||
+      /^10\./.test(h)
+    );
+  }
+
   async _pushConfigToServer(record) {
+    // Hanya kirim POST ke server lokal / devtunnels (Vercel & GitHub Pages adalah static host)
+    if (!this._isLocalNodeServer()) return;
     try {
       await fetch('/api/sheets-config', {
         method: 'POST',
@@ -111,25 +124,28 @@ class GoogleSheetsSync {
         body: JSON.stringify(record)
       });
     } catch (e) {
-      // Static hosting (Vercel) tidak punya endpoint POST; tetap aman karena sudah tersimpan di localStorage & cookie
+      // Static hosting tidak punya endpoint POST; tetap aman karena tersimpan di localStorage & cookie
     }
   }
 
   async _fetchConfigFromServer() {
     const ts = Date.now();
-    // 1. Coba endpoint dinamis server lokal / devtunnels
-    try {
-      const res = await fetch(`/api/sheets-config?t=${ts}`, { cache: 'no-store' });
-      const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('application/json')) {
-        const json = await res.json();
-        if (json && typeof json === 'object') return json;
-      }
-    } catch (e) {}
+    // 1. Jika berjalan di server lokal / devtunnels, baca endpoint dinamis terlebih dahulu
+    if (this._isLocalNodeServer()) {
+      try {
+        const res = await fetch(`/api/sheets-config?t=${ts}`, { cache: 'no-store' });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const json = await res.json();
+          if (json && typeof json === 'object') return json;
+        }
+      } catch (e) {}
+    }
 
-    // 2. Fallback file statis sheets-config.json (untuk Vercel / GitHub Pages)
+    // 2. Baca file statis sheets-config.json (optimal untuk Vercel & GitHub Pages tanpa 404 console error)
     try {
-      const res2 = await fetch(`/sheets-config.json?t=${ts}`, { cache: 'no-store' });
+      const staticUrl = new URL(`sheets-config.json?t=${ts}`, document.baseURI).href;
+      const res2 = await fetch(staticUrl, { cache: 'no-store' });
       const contentType2 = res2.headers.get('content-type') || '';
       if (res2.ok && contentType2.includes('application/json')) {
         const json2 = await res2.json();

@@ -81,7 +81,9 @@ class DimzzApp {
   _resolveAssetUrl(relativePath) {
     try {
       const clean = relativePath.replace(/^\/+/, '');
-      return new URL(clean, window.location.origin + '/').href;
+      // Gunakan document.baseURI agar bekerja mulus di Vercel root maupun GitHub Pages subpath
+      const base = document.baseURI || (window.location.origin + '/');
+      return new URL(clean, base).href;
     } catch (e) {
       return relativePath;
     }
@@ -183,7 +185,7 @@ class DimzzApp {
     if (this.loadedTemplates.has(name)) return;
     if (this._templatePromises.has(name)) return this._templatePromises.get(name);
 
-    const cacheKey = `DIMZZ_MOD_TPL_V4_${name}`;
+    const cacheKey = `DIMZZ_MOD_TPL_V5_${name}`;
     const promise = (async () => {
       let html = '';
       try {
