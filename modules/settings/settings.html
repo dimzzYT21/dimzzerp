@@ -1,0 +1,152 @@
+      <section id="view-settings" class="view-container hidden space-y-6">
+        <!-- Restricted Banner for Non-Owner -->
+        <div id="settings-restricted-message" class="hidden p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-2xl text-center">
+          <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-sm">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="text-lg font-black text-amber-900 dark:text-amber-200">Akses Terbatas: Khusus Pemilik Usaha (Owner)</h3>
+          <p class="text-xs text-amber-700 dark:text-amber-300 mt-1 max-w-md mx-auto leading-relaxed">
+            Halaman pengaturan profil bisnis, koneksi database Google Sheets, dan pencadangan data hanya dapat diakses oleh akun Owner. Karyawan/Kasir tidak memiliki izin untuk melihat atau mengubah konfigurasi ini.
+          </p>
+          <button onclick="window.DimzzApp.navigate('dashboard')" class="mt-4 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
+            Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div id="settings-content-wrapper" class="space-y-6">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Pengaturan & Sinkronisasi Cloud</h2>
+            <p class="text-xs text-gray-400">Atur profil bisnis Anda dan sambungkan DimzzERP dengan Google Sheets / Google Apps Script.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          
+          <!-- Google Sheets Connector Card -->
+          <div class="dimzz-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white text-lg shrink-0">
+                <i class="fa-solid fa-file-excel"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Koneksi Google Sheets & Apps Script</h3>
+                <p class="text-xs text-gray-400">Koneksi permanen — tetap aktif otomatis sampai Owner mematikan atau mengubahnya</p>
+              </div>
+            </div>
+
+            <div id="settings-sheets-status" class="space-y-1.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider">URL Web App Google Apps Script</label>
+                <span id="sheets-url-lock-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+                  <i class="fa-solid fa-lock text-[9px]"></i> Terkunci Permanen
+                </span>
+              </div>
+              <input type="text" id="set-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" 
+                     class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 font-mono transition">
+              <p id="sheets-url-helper" class="text-[11px] text-gray-400 mt-1">Dapatkan URL ini dari menu Deploy &gt; New Deployment di Google Apps Script editor Anda.</p>
+            </div>
+
+            <!-- Tombol Saat Belum Terhubung / Sedang Mengubah URL -->
+            <div id="sheets-actions-connect" class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="btn-sheets-connect" onclick="window.DimzzApp.testGoogleSheetsConnection()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-plug"></i> <span id="btn-sheets-connect-text">Test & Sambungkan Permanen</span>
+              </button>
+              <button type="button" id="btn-sheets-cancel-edit" onclick="window.DimzzApp.cancelEditGoogleSheetsUrl()" class="hidden px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl text-xs font-bold transition items-center gap-1.5">
+                <i class="fa-solid fa-xmark"></i> Batal Ubah
+              </button>
+            </div>
+
+            <!-- Tombol Sinkronisasi & Kontrol Owner Saat Sudah Terkoneksi Permanen -->
+            <div id="sheets-actions-connected" class="hidden space-y-3 pt-1">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="window.DimzzApp.pushToGoogleSheets()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                  <i class="fa-solid fa-upload"></i> Unggah Data (Push)
+                </button>
+                <button type="button" onclick="window.DimzzApp.pullFromGoogleSheets()" class="px-3.5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i> Tarik Data (Pull)
+                </button>
+                <button type="button" onclick="window.DimzzApp.fixSheetsStructure()" class="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 rounded-xl text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5" title="Rapikan Header Kolom & Data yang Bergeser di Google Sheets">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Rapikan Kolom Sheets
+                </button>
+              </div>
+
+              <div class="pt-3 border-t border-gray-100 dark:border-gray-800 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.DimzzApp.enableEditGoogleSheetsUrl()" class="px-3.5 py-2 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/50 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-pen-to-square"></i> Ubah Koneksi
+                </button>
+                <button type="button" onclick="window.DimzzApp.copySheetsAutoConnectLink()" class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5" title="Salin link agar HP/perangkat lain otomatis terkoneksi permanen">
+                  <i class="fa-solid fa-link"></i> Salin Link Perangkat Lain
+                </button>
+                <button type="button" onclick="window.DimzzApp.disconnectGoogleSheets()" class="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/60 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-power-off"></i> Matikan Koneksi
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-800/50 p-3.5 rounded-xl text-xs text-gray-500 leading-relaxed border border-gray-100 dark:border-gray-800">
+              <span class="font-bold text-gray-700 dark:text-gray-300">File Backend Tersedia:</span> File <code class="bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded text-blue-600">Code.gs</code> dan panduan lengkap sudah dibuat di folder <code class="bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded">google-apps-script/</code> pada project ini!
+            </div>
+          </div>
+
+          <!-- Store Profile & Database Backup Card -->
+          <div class="space-y-6">
+            <div class="dimzz-card p-6 space-y-3.5">
+              <h3 class="text-base font-extrabold text-gray-900 dark:text-white pb-2 border-b border-gray-100 dark:border-gray-800">Profil Bisnis & Kop Invoice</h3>
+              
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Toko / Perusahaan</label>
+                <input type="text" id="set-company-name" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alamat Lengkap</label>
+                <input type="text" id="set-company-address" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No Telp / WA</label>
+                  <input type="text" id="set-company-phone" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email Toko</label>
+                  <input type="email" id="set-company-email" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Kaki Invoice (Footer)</label>
+                <textarea id="set-invoice-footer" rows="2" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none"></textarea>
+              </div>
+
+              <button onclick="window.DimzzApp.saveCompanySettings()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
+                Simpan Perubahan Profil
+              </button>
+            </div>
+
+            <!-- Database Backup & Restore -->
+            <div class="dimzz-card p-6 space-y-3">
+              <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Backup & Restore Offline (JSON)</h3>
+              <p class="text-xs text-gray-400">Unduh cadangan data lokal atau reset ke data sample bawaan.</p>
+              
+              <div class="flex flex-wrap gap-2">
+                <button onclick="window.DimzzApp.exportDatabaseBackup()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i> Unduh File Backup JSON
+                </button>
+                <label class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-upload"></i> Pulihkan dari JSON
+                  <input type="file" accept=".json" onchange="window.DimzzApp.importDatabaseBackup(this)" class="hidden">
+                </label>
+                <button onclick="window.DimzzApp.resetDatabaseSample()" class="px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl text-xs font-bold transition">
+                  Reset ke Data Sample
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+      </section>

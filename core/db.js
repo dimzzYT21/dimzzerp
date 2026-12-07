@@ -494,8 +494,8 @@ const SAMPLE_DATABASE = {
 
 class DimzzDatabase {
   constructor() {
-    this.data = this.load();
     this.listeners = [];
+    this.data = this.load();
   }
 
   load() {
@@ -503,8 +503,9 @@ class DimzzDatabase {
       const stored = localStorage.getItem(DB_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        // Otomatis upgrade katalog ke 12 produk bergaya crypto card jika masih versi lama
-        if (!parsed.products || parsed.products.length < 12 || !parsed.products[0].card_color) {
+        // Otomatis upgrade katalog ke 12 produk bergaya crypto card jika masih versi lama & belum terhubung Google Sheets
+        const isSheetsConnected = !!(parsed.settings && parsed.settings.google_sheets_connected);
+        if (!isSheetsConnected && (!parsed.products || parsed.products.length < 12 || !parsed.products[0].card_color)) {
           parsed.products = JSON.parse(JSON.stringify(SAMPLE_DATABASE.products));
           this.save(parsed);
         }
@@ -541,7 +542,15 @@ class DimzzDatabase {
   }
 
   resetToSample() {
-    this.data = JSON.parse(JSON.stringify(SAMPLE_DATABASE));
+    // Pertahankan konfigurasi koneksi Google Sheets agar tidak ikut terputus saat reset data sample
+    const prevSettings = this.getSettings();
+    const freshData = JSON.parse(JSON.stringify(SAMPLE_DATABASE));
+    if (prevSettings && prevSettings.google_sheets_url) {
+      freshData.settings.google_sheets_url = prevSettings.google_sheets_url;
+      freshData.settings.google_sheets_connected = !!prevSettings.google_sheets_connected;
+      freshData.settings.last_sync = prevSettings.last_sync || null;
+    }
+    this.data = freshData;
     this.save();
     return this.data;
   }
@@ -635,6 +644,14 @@ class DimzzDatabase {
     try {
       const parsed = JSON.parse(jsonString);
       if (parsed.products && parsed.users) {
+        // Pertahankan koneksi permanen Google Sheets saat ini jika sudah aktif
+        const prevSettings = this.getSettings();
+        if (!parsed.settings) parsed.settings = JSON.parse(JSON.stringify(SAMPLE_DATABASE.settings));
+        if (prevSettings && prevSettings.google_sheets_connected && prevSettings.google_sheets_url) {
+          parsed.settings.google_sheets_url = prevSettings.google_sheets_url;
+          parsed.settings.google_sheets_connected = true;
+          parsed.settings.last_sync = prevSettings.last_sync || parsed.settings.last_sync || null;
+        }
         this.data = parsed;
         this.save();
         return { success: true };

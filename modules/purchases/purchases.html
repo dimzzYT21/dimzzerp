@@ -1,0 +1,95 @@
+      <section id="view-purchases" class="view-container hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Pencatatan Pembelian Supplier</h2>
+            <p class="text-xs text-gray-400">Setiap pembelian otomatis menambah stok dan menghitung ulang HPP menggunakan metode Rata-Rata Tertimbang.</p>
+          </div>
+          <button onclick="window.DimzzApp.openPurchaseModalForSKU()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Catat Pembelian Baru
+          </button>
+        </div>
+
+        <div class="dimzz-card p-6">
+          <div class="overflow-x-auto">
+            <table class="w-full dimzz-table text-left">
+              <thead>
+                <tr>
+                  <th>No PO / ID</th>
+                  <th>Tanggal</th>
+                  <th>Supplier</th>
+                  <th>Item Pembelian</th>
+                  <th class="text-right">Total Nominal</th>
+                  <th>Status Bayar</th>
+                  <th>Dicatat Oleh</th>
+                </tr>
+              </thead>
+              <tbody id="purchases-table-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+  <!-- 6. ADD PURCHASE MODAL -->
+  <div id="modal-purchase" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Catat Pembelian Supplier</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-purchase')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <form id="form-purchase" onsubmit="event.preventDefault(); window.DimzzApp.submitPurchaseFromForm();" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No PO</label>
+            <input type="text" id="po-id" readonly class="w-full bg-gray-100 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tanggal</label>
+            <input type="date" id="po-date" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Supplier</label>
+          <input type="text" id="po-supplier" required placeholder="PT Sumber Kopi, CV Indo Kemasan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pilih Barang Masuk</label>
+          <select id="po-item-sku" onchange="window.DimzzApp.updatePOItemPrice()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Jumlah Masuk (Qty)</label>
+            <input type="number" id="po-item-qty" value="10" min="1" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Beli Satuan (Rp)</label>
+            <input type="number" id="po-item-price" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Status Pembayaran</label>
+          <select id="po-payment-status" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <option value="Lunas">Lunas (Potong Kas/Bank)</option>
+            <option value="Tempo">Tempo (Catat sebagai Hutang Usaha)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan</label>
+          <input type="text" id="po-notes" placeholder="Restock rutin..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
+          Simpan Pembelian & Perbarui HPP
+        </button>
+      </form>
+    </div>
+  </div>

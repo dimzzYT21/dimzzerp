@@ -1,0 +1,276 @@
+      <section id="view-reports" class="view-container hidden space-y-6">
+        <div class="no-print flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Laporan Keuangan Standar Akuntansi</h2>
+            <p class="text-xs text-gray-400">Laporan Laba Rugi Komprehensif dan Neraca Keuangan (Balance Sheet) sesuai prinsip akuntansi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.DimzzApp.openAddExpenseModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-plus"></i> Tambah Beban Operasional
+            </button>
+            <button type="button" onclick="window.DimzzApp.downloadFinancialReportPDF()" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+            </button>
+            <button type="button" onclick="window.DimzzApp.printFinancialReport()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> Cetak Laporan
+            </button>
+          </div>
+        </div>
+
+        <!-- Period Filter Pills -->
+        <div class="no-print flex flex-wrap items-center gap-2 bg-white dark:bg-[#131b2e] p-2 rounded-xl border border-gray-200 dark:border-gray-800">
+          <button data-period="today" onclick="window.DimzzApp.setReportPeriod('today')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
+            Hari Ini
+          </button>
+          <button data-period="week" onclick="window.DimzzApp.setReportPeriod('week')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
+            Minggu Ini
+          </button>
+          <button data-period="month" onclick="window.DimzzApp.setReportPeriod('month')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition">
+            Bulan Ini
+          </button>
+          <button data-period="year" onclick="window.DimzzApp.setReportPeriod('year')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
+            Tahun Ini
+          </button>
+        </div>
+
+        <!-- PRINTABLE FINANCIAL REPORT AREA -->
+        <div id="printable-report" class="space-y-6">
+
+          <!-- Kop Laporan Resmi (Hanya muncul saat Print / Unduh PDF) -->
+          <div id="report-print-header" class="print-only border-b-2 border-slate-800 pb-4 mb-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-black p-1 flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
+                  <img src="assets/logo.jpg" alt="Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                  <h1 id="rep-print-company" class="text-lg font-black text-slate-900 uppercase tracking-tight">Dimzz Coffee & Roastery</h1>
+                  <p id="rep-print-address" class="text-xs text-slate-600">Jl. Gatot Subroto No. 88, Jakarta Selatan</p>
+                  <p id="rep-print-contact" class="text-[11px] text-slate-500">Telp: - | Email: -</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-black text-blue-700 uppercase tracking-wider">Laporan Keuangan</div>
+                <div id="rep-print-period" class="text-xs font-bold text-slate-700 mt-0.5">Periode: Bulan Ini</div>
+                <div id="rep-print-date" class="text-[11px] text-slate-500 mt-0.5">Dicetak: -</div>
+              </div>
+            </div>
+          </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          
+          <!-- 1. LAPORAN LABA RUGI (INCOME STATEMENT) -->
+          <div class="dimzz-card p-6 space-y-4">
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-3 flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-black text-gray-900 dark:text-white">Laporan Laba Rugi</h3>
+                <span class="text-xs text-gray-400">Income Statement</span>
+              </div>
+              <span id="rep-net-margin" class="badge badge-success text-xs font-mono font-bold">Margin Bersih: 0%</span>
+            </div>
+
+            <!-- Revenue -->
+            <div class="space-y-1.5 text-xs">
+              <div class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">I. Pendapatan Penjualan</div>
+              <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                <span>Penjualan Kotor</span>
+                <span id="rep-rev-gross" class="font-mono">Rp 0</span>
+              </div>
+              <div class="flex justify-between pl-3 text-red-500">
+                <span>Potongan / Diskon Penjualan</span>
+                <span id="rep-rev-discount" class="font-mono">-Rp 0</span>
+              </div>
+              <div class="flex justify-between pl-3 font-bold text-gray-800 dark:text-gray-200 pt-1 border-t border-dashed border-gray-200 dark:border-gray-700">
+                <span>Pendapatan Bersih (Net Sales)</span>
+                <span id="rep-rev-net" class="font-mono">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- HPP -->
+            <div class="space-y-1.5 text-xs pt-2">
+              <div class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">II. Harga Pokok Penjualan (HPP)</div>
+              <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                <span>HPP Barang Terjual (Weighted Average)</span>
+                <span id="rep-hpp" class="font-mono text-red-600">(Rp 0)</span>
+              </div>
+            </div>
+
+            <!-- Gross Profit -->
+            <div class="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl flex justify-between items-center text-sm font-bold text-blue-900 dark:text-blue-200">
+              <div>
+                <div>III. LABA KOTOR (Gross Profit)</div>
+                <div id="rep-gross-margin" class="text-[11px] font-normal text-blue-700 dark:text-blue-400">Margin: 0%</div>
+              </div>
+              <span id="rep-gross-profit" class="text-base font-mono font-black text-blue-600 dark:text-blue-400">Rp 0</span>
+            </div>
+
+            <!-- Operating Expenses -->
+            <div class="space-y-1.5 text-xs pt-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">IV. Beban Operasional</span>
+                <button type="button" onclick="window.DimzzApp.openAddExpenseModal()" class="no-print text-[11px] text-blue-600 font-bold hover:underline">+ Beban</button>
+              </div>
+              <div id="rep-expenses-list" class="space-y-1 pl-3">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="flex justify-between pl-3 font-bold text-gray-800 dark:text-gray-200 pt-1 border-t border-dashed border-gray-200 dark:border-gray-700">
+                <span>Total Beban Operasional</span>
+                <span id="rep-total-expenses" class="font-mono text-red-600">(Rp 0)</span>
+              </div>
+            </div>
+
+            <!-- Net Profit -->
+            <div class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl flex justify-between items-center">
+              <div>
+                <div class="text-xs uppercase font-extrabold text-emerald-800 dark:text-emerald-300 tracking-wider">V. LABA BERSIH (Net Profit)</div>
+                <div class="text-[11px] text-emerald-600 dark:text-emerald-400">Keuntungan Bersih Usaha Berjalan</div>
+              </div>
+              <span id="rep-net-profit" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- 2. LAPORAN NERACA (BALANCE SHEET) -->
+          <div class="dimzz-card p-6 space-y-4">
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-3 flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-black text-gray-900 dark:text-white">Laporan Neraca</h3>
+                <span class="text-xs text-gray-400">Balance Sheet (Posisi Keuangan)</span>
+              </div>
+              <div id="rep-bs-balance-badge">
+                <span class="badge badge-success">✓ SEIMBANG</span>
+              </div>
+            </div>
+
+            <!-- Aktiva (Aset) -->
+            <div class="space-y-2 text-xs">
+              <div class="font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider text-xs border-b border-gray-100 dark:border-gray-800 pb-1">
+                ASET (AKTIVA)
+              </div>
+              <div class="pl-2 space-y-1">
+                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Aset Lancar:</div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Kas Tunai & Bank</span>
+                  <span id="rep-bs-kas" class="font-mono">Rp 0</span>
+                </div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Piutang Usaha Pelanggan</span>
+                  <span id="rep-bs-piutang" class="font-mono">Rp 0</span>
+                </div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Persediaan Barang (Stok x HPP)</span>
+                  <span id="rep-bs-persediaan" class="font-mono">Rp 0</span>
+                </div>
+                <div class="flex justify-between pl-3 font-semibold text-gray-700 dark:text-gray-300 pt-1">
+                  <span>Total Aset Lancar</span>
+                  <span id="rep-bs-total-lancar" class="font-mono">Rp 0</span>
+                </div>
+              </div>
+
+              <div class="pl-2 space-y-1 pt-1">
+                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Aset Tetap:</div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Peralatan & Inventaris Toko</span>
+                  <span id="rep-bs-aset-tetap" class="font-mono">Rp 0</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 bg-gray-50 dark:bg-gray-800/80 rounded-lg flex justify-between font-extrabold text-gray-900 dark:text-white text-sm">
+                <span>TOTAL ASET (AKTIVA)</span>
+                <span id="rep-bs-total-aset" class="font-mono text-blue-600">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Pasiva (Kewajiban & Ekuitas) -->
+            <div class="space-y-2 text-xs pt-2">
+              <div class="font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider text-xs border-b border-gray-100 dark:border-gray-800 pb-1">
+                KEWAJIBAN & EKUITAS (PASIVA)
+              </div>
+              <div class="pl-2 space-y-1">
+                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Kewajiban (Liabilitas):</div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Hutang Usaha ke Supplier</span>
+                  <span id="rep-bs-hutang" class="font-mono">Rp 0</span>
+                </div>
+              </div>
+
+              <div class="pl-2 space-y-1 pt-1">
+                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Ekuitas (Modal):</div>
+                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
+                  <span>• Modal Awal Disetor Pemilik</span>
+                  <span id="rep-bs-modal" class="font-mono">Rp 0</span>
+                </div>
+                <div class="flex justify-between pl-3 text-emerald-600 font-semibold">
+                  <span>• Laba Bersih Periode Berjalan</span>
+                  <span id="rep-bs-laba-berjalan" class="font-mono">Rp 0</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 bg-gray-50 dark:bg-gray-800/80 rounded-lg flex justify-between font-extrabold text-gray-900 dark:text-white text-sm">
+                <span>TOTAL KEWAJIBAN & EKUITAS</span>
+                <span id="rep-bs-total-pasiva" class="font-mono text-blue-600">Rp 0</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+          <!-- Footer Tanda Tangan Resmi (Hanya muncul saat Print / Unduh PDF) -->
+          <div id="report-print-footer" class="print-only pt-6 mt-6 border-t border-slate-300">
+            <div class="flex justify-between items-end text-xs text-slate-700">
+              <div>
+                <div class="text-[11px] text-slate-500">Dokumen ini dihasilkan secara otomatis oleh sistem DimzzERP.</div>
+                <div id="rep-print-printed-by" class="text-[11px] text-slate-500 mt-0.5">Dicetak oleh: Owner</div>
+              </div>
+              <div class="text-center w-48">
+                <div class="text-xs font-semibold text-slate-600 mb-14">Mengetahui / Pemilik Usaha,</div>
+                <div id="rep-print-owner-name" class="font-bold text-slate-900 border-t border-slate-400 pt-1">Owner</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+  <!-- 7. ADD EXPENSE MODAL (Beban Operasional) -->
+  <div id="modal-expense" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Beban Operasional</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-expense')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <form id="form-expense" onsubmit="event.preventDefault(); window.DimzzApp.submitExpenseFromForm();" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tanggal</label>
+          <input type="date" id="exp-date" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kategori Beban</label>
+          <select id="exp-category" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <option value="Gaji Karyawan">Beban Gaji Karyawan</option>
+            <option value="Listrik & Air">Beban Listrik, Air & Internet</option>
+            <option value="Sewa Tempat">Beban Sewa Tempat Usaha</option>
+            <option value="Operasional Toko">Beban Operasional & Kebersihan</option>
+            <option value="Pemasaran & Promo">Beban Pemasaran / Iklan</option>
+            <option value="Lainnya">Beban Operasional Lainnya</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Deskripsi / Keterangan</label>
+          <input type="text" id="exp-desc" placeholder="Contoh: Beli token listrik toko PLN" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nominal Beban (Rp)</label>
+          <input type="number" id="exp-amount" min="1000" placeholder="250000" required class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
+          Catat Beban ke Laba Rugi
+        </button>
+      </form>
+    </div>
+  </div>

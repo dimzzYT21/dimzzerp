@@ -1,0 +1,130 @@
+      <section id="view-landing" class="view-container space-y-6">
+
+        <!-- Announcement / Filter Banner -->
+        <div class="dimzz-card p-4 sm:p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-blue-100 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/50 via-white to-indigo-50/40 dark:from-[#131b2e] dark:to-[#17223b]">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+              <span>☕</span> Katalog Menu Dimzz Cafe & Roastery
+            </div>
+            <h2 class="text-lg sm:text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight">
+              Pilih Menu Favorit Anda
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-2xl leading-relaxed">
+              Silakan pilih menu minuman & pastry favorit Anda. Klik tombol <strong>+ Pesan</strong> untuk menambahkan ke keranjang dan kirim order langsung via WhatsApp toko atau kasir!
+            </p>
+          </div>
+
+          <!-- Category Filter Pills (Horizontal swipe on mobile, wrap on desktop) -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1 no-scrollbar scroll-smooth w-full md:w-auto md:flex-wrap shrink-0">
+            <button onclick="window.DimzzApp.filterLandingCategory('ALL')" class="category-filter-btn active shrink-0" data-cat="ALL">
+              Semua Menu (12)
+            </button>
+            <button onclick="window.DimzzApp.filterLandingCategory('Kopi & Beans')" class="category-filter-btn shrink-0" data-cat="Kopi & Beans">
+              Kopi & Beans
+            </button>
+            <button onclick="window.DimzzApp.filterLandingCategory('Kopi & Minuman')" class="category-filter-btn shrink-0" data-cat="Kopi & Minuman">
+              Kopi & Minuman
+            </button>
+            <button onclick="window.DimzzApp.filterLandingCategory('Minuman Olahan')" class="category-filter-btn shrink-0" data-cat="Minuman Olahan">
+              Minuman Olahan
+            </button>
+            <button onclick="window.DimzzApp.filterLandingCategory('Makanan & Pastry')" class="category-filter-btn shrink-0" data-cat="Makanan & Pastry">
+              Pastry & Makanan
+            </button>
+          </div>
+        </div>
+
+        <!-- 12-Card Grid (HP: 1 col, Tablet: 2 cols, Desktop: 3 cols) -->
+        <div id="landing-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5 md:gap-6">
+          <!-- Rendered dynamically by window.DimzzApp.renderLanding() -->
+        </div>
+
+      </section>
+
+  <!-- FLOATING CONSUMER CART PILL (MUNCUL JIKA ADA ITEM DIPILIH) -->
+  <div id="consumer-cart-pill" onclick="window.DimzzApp.openConsumerCheckoutModal()" class="consumer-cart-pill hidden">
+    <div class="w-9 h-9 rounded-full bg-white text-blue-600 flex items-center justify-center font-bold text-sm shadow">
+      <i class="fa-solid fa-bag-shopping"></i>
+    </div>
+    <div>
+      <div class="text-[10px] font-bold text-blue-100 uppercase tracking-wider">Keranjang Pesanan</div>
+      <div class="text-sm font-black font-mono leading-tight"><span id="cart-item-count">0</span> Menu • <span id="cart-total-amount">Rp 0</span></div>
+    </div>
+    <div class="pl-2 border-l border-white/30 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+      Pesan <i class="fa-solid fa-arrow-right text-xs"></i>
+    </div>
+  </div>
+
+  <div id="modal-consumer-checkout" onclick="if(event.target === this) window.DimzzApp.closeModal('modal-consumer-checkout')" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-[65] overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto flex flex-col">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 shrink-0 mb-3.5">
+        <div class="flex items-center gap-2.5 min-w-0 pr-2">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-gray-900 dark:text-white text-sm sm:text-base truncate">Pesanan Menu Konsumen</h3>
+            <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-tight">Konfirmasi pesanan Anda sebelum dikirim ke Kasir / WA</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.DimzzApp.closeModal('modal-consumer-checkout')" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 hover:text-gray-600 flex items-center justify-center transition shrink-0">✕</button>
+      </div>
+
+      <!-- Item List Container -->
+      <div id="consumer-cart-items-list" class="space-y-2.5 overflow-y-auto max-h-48 pr-1 mb-3.5 shrink-0">
+        <!-- Rendered items with [+] [-] [Trash] -->
+      </div>
+
+      <!-- Total & Summary -->
+      <div class="p-3.5 bg-blue-50 dark:bg-blue-950/40 rounded-xl flex justify-between items-center mb-4 border border-blue-100 dark:border-blue-900/40">
+        <span class="text-xs font-bold text-blue-900 dark:text-blue-200 uppercase tracking-wider">Total Pembayaran:</span>
+        <span id="consumer-checkout-total" class="text-xl font-black font-mono text-blue-600 dark:text-blue-400">Rp 0</span>
+      </div>
+
+      <!-- Customer Form -->
+      <form id="form-consumer-checkout" onsubmit="event.preventDefault(); window.DimzzApp.submitConsumerOrderWhatsApp();" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Pemesan</label>
+            <input type="text" id="cust-order-name" required placeholder="Nama Anda" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No WhatsApp</label>
+            <input type="tel" id="cust-order-phone" required placeholder="081234567890" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tipe Pesanan</label>
+            <select id="cust-order-type" onchange="window.DimzzApp.toggleTableNumberInput()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+              <option value="Dine In">Dine In (Makan di Tempat)</option>
+              <option value="Take Away">Take Away (Bungkus Pulang)</option>
+            </select>
+          </div>
+          <div id="wrapper-table-no">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nomor Meja</label>
+            <input type="text" id="cust-order-table" placeholder="Contoh: Meja 04" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Metode Pembayaran</label>
+          <select id="cust-order-payment" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <option value="QRIS">QRIS All Payment (Gopay / OVO / Dana / BCA)</option>
+            <option value="Tunai">Tunai Langsung di Kasir</option>
+            <option value="Transfer BCA">Transfer Bank BCA</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="cust-order-notes" placeholder="Contoh: Less ice, less sweet, dll." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp Toko
+        </button>
+      </form>
+    </div>
+  </div>

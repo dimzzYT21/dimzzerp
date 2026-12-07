@@ -1,0 +1,120 @@
+      <section id="view-pos" class="view-container hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Kasir & Penjualan (POS)</h2>
+            <p class="text-xs text-gray-400">Pilih produk, proses transaksi, dan cetak invoice langsung dalam format PDF.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.DimzzApp.openCustomerModal()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 transition">
+              + Pelanggan Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid: Products on Left, Cart on Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Product Catalog Section -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-3 bg-white dark:bg-[#131b2e] p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+              <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm pl-2"></i>
+              <input type="text" oninput="window.DimzzApp.renderPOSProducts(this.value)" placeholder="Cari nama barang atau SKU..." class="bg-transparent text-sm w-full focus:outline-none">
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-h-[600px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Cart Section -->
+          <div class="lg:col-span-5 dimzz-card p-5 space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800">
+              <h3 class="font-bold text-gray-900 dark:text-white text-base flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-blue-600"></i> Keranjang Kasir
+              </h3>
+              <button onclick="window.SalesManager.clearCart(); window.DimzzApp.renderPOSCart();" class="text-xs text-red-500 hover:underline">
+                Kosongkan
+              </button>
+            </div>
+
+            <!-- Customer Picker -->
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pelanggan</label>
+              <select id="pos-customer-select" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="pos-cart-items" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Summary & Checkout -->
+            <div class="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2 text-sm">
+              <div class="flex justify-between text-gray-500 text-xs">
+                <span>Subtotal</span>
+                <span id="pos-cart-subtotal" class="font-mono font-bold">Rp 0</span>
+              </div>
+              <div class="flex justify-between text-base font-black text-gray-900 dark:text-white pt-2 border-t border-gray-100 dark:border-gray-800">
+                <span>Total Bayar</span>
+                <span id="pos-cart-grandtotal" class="font-mono text-blue-600 text-lg">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <button onclick="window.DimzzApp.openPOSCheckoutModal()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-check"></i> Proses Pembayaran & Cetak
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+  <!-- 3. POS CHECKOUT MODAL -->
+  <div id="modal-pos-checkout" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 class="font-bold text-gray-900 dark:text-white text-base">Konfirmasi Pembayaran Kasir</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-pos-checkout')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-4 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-center">
+          <div class="text-xs uppercase font-extrabold text-blue-800 dark:text-blue-300">Total Yang Harus Dibayar</div>
+          <div id="checkout-modal-total" class="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-1">Rp 0</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Metode Pembayaran</label>
+          <select id="checkout-payment-method" onchange="window.DimzzApp.updatePOSChange()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
+            <option value="Tunai">Tunai (Cash)</option>
+            <option value="Transfer BCA">Transfer Bank BCA</option>
+            <option value="Transfer Mandiri">Transfer Bank Mandiri</option>
+            <option value="QRIS">QRIS All Payment</option>
+            <option value="Tempo">Tempo / Piutang (Bayar Nanti)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Uang Diterima (Rp)</label>
+          <input type="number" id="checkout-cash-amount" oninput="window.DimzzApp.updatePOSChange()" class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
+          <span class="text-xs font-bold text-gray-500">Kembalian:</span>
+          <span id="checkout-change-amount" class="text-base font-bold font-mono text-emerald-600">Rp 0</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Transaksi (Opsional)</label>
+          <input type="text" id="checkout-notes" placeholder="Contoh: Meja 4 / Take away" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <button onclick="window.DimzzApp.submitPOSPayment()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check"></i> Selesaikan Transaksi & Buat Faktur
+        </button>
+      </div>
+    </div>
+  </div>

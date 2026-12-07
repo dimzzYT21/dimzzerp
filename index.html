@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DimzzERP - Mini ERP & Manajemen Bisnis</title>
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -31,9 +31,11 @@
 
   <!-- Google Fonts & FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Modular Custom CSS -->
+  <link rel="stylesheet" href="css/base.css?v=20261207c">
+  <link rel="stylesheet" href="css/landing.css?v=20261207c">
+  <link rel="stylesheet" href="css/mobile.css?v=20261207c">
 
   <!-- Chart.js & html2pdf -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -42,9 +44,9 @@
 <body class="bg-[#f4f7fc] dark:bg-[#0b0f19] text-gray-800 dark:text-gray-100 flex h-screen overflow-hidden">
 
   <!-- ================================================================= -->
-  <!-- 1. LEFT SIDEBAR (Persis seperti layout di gambar)                 -->
+  <!-- 1. LEFT SIDEBAR (Desktop Only - Hidden di HP)                     -->
   <!-- ================================================================= -->
-  <aside class="dimzz-sidebar w-16 md:w-20 h-full flex flex-col items-center py-6 justify-between shrink-0 z-40">
+  <aside class="dimzz-sidebar hidden md:flex w-16 md:w-20 h-full flex-col items-center py-6 justify-between shrink-0 z-40">
     <!-- Top Logo Icon (Sidebar) -->
     <div class="flex flex-col items-center">
       <div class="w-11 h-11 rounded-2xl bg-black p-1 flex items-center justify-center shadow-lg cursor-pointer transform hover:scale-105 transition overflow-hidden border border-gray-700/80" onclick="window.DimzzApp.navigate('landing')" title="Menu & Landing Page Konsumen">
@@ -52,57 +54,48 @@
       </div>
     </div>
 
-    <!-- Navigation Menu Icons (Vertical centered) -->
+    <!-- Navigation Menu Icons -->
     <nav class="flex flex-col items-center gap-3.5 my-auto">
-      <!-- Menu Konsumen (Landing Page) -->
       <button class="dimzz-nav-btn active" data-nav="landing" title="Menu & Katalog Konsumen">
         <i class="fa-solid fa-store text-lg"></i>
         <span class="tooltip">Menu & Katalog Konsumen</span>
       </button>
 
-      <!-- Dashboard -->
       <button class="dimzz-nav-btn auth-only hidden" data-nav="dashboard" title="Dashboard">
         <i class="fa-solid fa-house text-lg"></i>
         <span class="tooltip">Dashboard Bisnis</span>
       </button>
 
-      <!-- Penjualan / POS -->
       <button class="dimzz-nav-btn auth-only hidden" data-nav="pos" title="Penjualan & Kasir">
         <i class="fa-solid fa-cash-register text-lg"></i>
         <span class="tooltip">Kasir & Penjualan</span>
       </button>
 
-      <!-- Pembelian -->
       <button class="dimzz-nav-btn auth-only hidden" data-nav="purchases" title="Pembelian & Restock">
         <i class="fa-solid fa-truck-ramp-box text-lg"></i>
         <span class="tooltip">Pembelian Supplier</span>
       </button>
 
-      <!-- Stok Barang & Opname -->
       <button class="dimzz-nav-btn auth-only hidden" data-nav="inventory" title="Stok & Opname">
         <i class="fa-solid fa-boxes-stacked text-lg"></i>
         <span class="tooltip">Stok & Stok Opname</span>
       </button>
 
-      <!-- Laporan Keuangan (Owner only) -->
       <button class="dimzz-nav-btn owner-only hidden" data-nav="reports" title="Laporan Laba Rugi & Neraca">
         <i class="fa-solid fa-chart-pie text-lg"></i>
         <span class="tooltip">Laporan Laba Rugi & Neraca</span>
       </button>
 
-      <!-- CRM Pelanggan -->
       <button class="dimzz-nav-btn auth-only hidden" data-nav="crm" title="CRM Pelanggan">
         <i class="fa-solid fa-user-tag text-lg"></i>
         <span class="tooltip">CRM & Pelanggan</span>
       </button>
 
-      <!-- User Management (Owner only) -->
       <button class="dimzz-nav-btn owner-only hidden" data-nav="users" title="Manajemen Pengguna">
         <i class="fa-solid fa-users-gear text-lg"></i>
         <span class="tooltip">User & Hak Akses</span>
       </button>
 
-      <!-- Pengaturan Google Sheets (Owner only) -->
       <button class="dimzz-nav-btn owner-only hidden" data-nav="settings" title="Pengaturan & Google Sheets (Owner)">
         <i class="fa-solid fa-sliders text-lg"></i>
         <span class="tooltip">Pengaturan & Sync Sheets</span>
@@ -111,13 +104,11 @@
 
     <!-- Bottom Actions: Login Trigger / Logout & App Brand -->
     <div class="flex flex-col items-center gap-3">
-      <!-- Button to show login when unauthenticated -->
       <button id="btn-sidebar-login" onclick="window.DimzzApp.showLoginModal()" class="dimzz-nav-btn text-blue-400 hover:bg-blue-500/20" title="Login Staff / Owner">
         <i class="fa-solid fa-key text-lg"></i>
         <span class="tooltip">Login Staff / Owner</span>
       </button>
 
-      <!-- Logout Button (shown only when authenticated) -->
       <button id="btn-logout" class="dimzz-nav-btn text-rose-400 hover:bg-rose-500/20 hidden" title="Keluar / Logout">
         <i class="fa-solid fa-power-off text-lg"></i>
         <span class="tooltip">Logout Sistem</span>
@@ -132,1132 +123,181 @@
   <!-- 2. MAIN CONTENT WRAPPER                                           -->
   <!-- ================================================================= -->
   <div class="flex-1 flex flex-col h-full overflow-hidden">
-    
-    <!-- TOPBAR (Persis layout di gambar) -->
-    <header class="h-16 bg-white dark:bg-[#131b2e] border-b border-gray-200 dark:border-gray-800 px-4 md:px-8 flex items-center justify-between shrink-0 z-30">
+
+    <!-- TOPBAR (Mobile & Desktop Responsive) -->
+    <header class="h-16 bg-white dark:bg-[#131b2e] border-b border-gray-200 dark:border-gray-800 px-2.5 sm:px-4 md:px-8 flex items-center justify-between shrink-0 z-30">
       <!-- Left: Logo & Search Box -->
-      <div class="flex items-center gap-4 md:gap-8 flex-1 max-w-xl">
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.DimzzApp.handleLogoClick()">
+      <div class="flex items-center gap-1.5 sm:gap-4 md:gap-8 flex-1 max-w-xl min-w-0 overflow-hidden mr-1.5 sm:mr-3">
+        <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="window.DimzzApp.handleLogoClick()">
           <div class="w-8 h-8 rounded-lg bg-black p-0.5 flex items-center justify-center overflow-hidden border border-gray-700/80 shadow-sm">
             <img src="assets/logo.jpg" alt="Dimzz Logo" class="w-full h-full object-contain">
           </div>
-          <span class="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight hidden sm:inline">Dimzz<span class="text-blue-600">ERP</span></span>
+          <span class="font-extrabold text-base md:text-lg text-gray-900 dark:text-white tracking-tight hidden lg:inline">Dimzz<span class="text-blue-600">ERP</span></span>
         </div>
 
-        <!-- Search Bar (matching screenshot) -->
-        <div class="relative flex-1">
-          <input type="text" id="global-search" placeholder="Cari menu, kopi, minuman, barang..." 
-                 class="w-full bg-gray-50 dark:bg-gray-800/80 text-xs md:text-sm text-gray-800 dark:text-gray-200 pl-10 pr-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 transition">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+        <!-- Search Bar -->
+        <div class="relative flex-1 min-w-0">
+          <input type="text" id="global-search" placeholder="Cari..."
+                 class="w-full bg-gray-50 dark:bg-gray-800/80 text-xs md:text-sm text-gray-800 dark:text-gray-200 pl-7 sm:pl-9 md:pl-10 pr-2 sm:pr-4 py-1.5 sm:py-2 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 transition">
+          <i class="fa-solid fa-magnifying-glass absolute left-2.5 sm:left-3.5 top-2 sm:top-2.5 md:top-3 text-gray-400 text-[11px] sm:text-xs"></i>
         </div>
       </div>
 
       <!-- Right: Cloud Status, Cart Pill, Theme, Login / User Profile -->
-      <div class="flex items-center gap-2.5 md:gap-4">
-        <!-- Switch to Consumer Menu (for logged in staff) -->
-        <button id="btn-header-landing" onclick="window.DimzzApp.navigate('landing')" class="auth-only hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-bold transition items-center gap-1.5" title="Lihat Tampilan Menu Konsumen">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 md:gap-4 shrink-0">
+        <!-- Switch to Consumer Menu (desktop/tablet only; mobile uses bottom nav) -->
+        <button id="btn-header-landing" onclick="window.DimzzApp.navigate('landing')" class="auth-only hidden max-sm:!hidden px-2.5 sm:px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-bold transition items-center gap-1.5 shrink-0" title="Lihat Tampilan Menu Konsumen">
           <i class="fa-solid fa-store text-blue-600"></i> <span class="hidden sm:inline">Menu Konsumen</span>
         </button>
 
         <!-- Cart Button -->
-        <button id="btn-topbar-cart" onclick="window.DimzzApp.openConsumerCheckoutModal()" class="relative px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-bold hover:bg-blue-100 transition flex items-center gap-1.5" title="Keranjang Belanja">
+        <button id="btn-topbar-cart" onclick="window.DimzzApp.openConsumerCheckoutModal()" class="relative px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-bold hover:bg-blue-100 transition flex items-center gap-1.5 shrink-0" title="Keranjang Belanja">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="hidden sm:inline">Pesanan:</span>
           <span id="topbar-cart-badge" class="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-black">0</span>
         </button>
 
         <!-- Cloud Sync Badge (Owner Only) -->
-        <div id="cloud-status-pill" class="owner-only hidden" onclick="window.DimzzApp.handleCloudPillClick()">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span> Database Lokal
+        <div id="cloud-status-pill" class="owner-only hidden shrink-0" onclick="window.DimzzApp.handleCloudPillClick()">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span> <span class="hidden md:inline">Database Lokal</span>
         </div>
 
-        <!-- Dark/Light Mode Switch (Moon icon like image) -->
-        <button id="btn-toggle-theme" class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Ganti Tema">
-          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        <!-- Dark/Light Mode Switch -->
+        <button id="btn-toggle-theme" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition shrink-0" title="Ganti Tema">
+          <i id="theme-icon" class="fa-solid fa-moon text-xs sm:text-sm"></i>
         </button>
 
-        <!-- Notification Bell (Bell icon like image, auth-only) -->
-        <div class="relative auth-only hidden">
-          <button onclick="window.DimzzApp.navigate('inventory')" class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Notifikasi Stok">
-            <i class="fa-solid fa-bell"></i>
+        <!-- Notification Bell (auth-only) -->
+        <div class="relative auth-only hidden shrink-0">
+          <button onclick="window.DimzzApp.navigate('inventory')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Notifikasi Stok">
+            <i class="fa-solid fa-bell text-xs sm:text-sm"></i>
           </button>
           <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-500 rounded-full border-2 border-white dark:border-gray-900 flex items-center justify-center text-[8px] text-white font-bold">!</span>
         </div>
 
         <!-- Header Login Button (Visible when NOT logged in) -->
-        <button id="btn-header-login" onclick="window.DimzzApp.showLoginModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-header-login" onclick="window.DimzzApp.showLoginModal()" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition flex items-center gap-1.5 cursor-pointer shrink-0">
           <i class="fa-solid fa-key text-[11px]"></i>
-          <span>Login Staff / Owner</span>
+          <span class="hidden sm:inline">Login Staff / Owner</span>
+          <span class="sm:hidden">Login</span>
         </button>
 
-        <!-- User Avatar & Role Badge (Visible when logged in) -->
-        <div id="header-user-container" class="hidden items-center gap-3 pl-2 border-l border-gray-200 dark:border-gray-700">
-          <img id="header-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" 
-               alt="User Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/30">
-          <div class="hidden md:block text-left">
-            <div id="header-user-name" class="text-xs font-bold text-gray-900 dark:text-white leading-tight">Dimas Prasetyo</div>
-            <div id="header-user-role" class="badge badge-purple text-[10px] mt-0.5">Owner</div>
+        <!-- User Avatar, Role Badge & Profile Dropdown Menu (Visible when logged in) -->
+        <div id="header-user-container" class="hidden relative items-center pl-1.5 sm:pl-2 border-l border-gray-200 dark:border-gray-700 shrink-0">
+          <button type="button" id="btn-profile-dropdown" onclick="window.DimzzApp.toggleProfileDropdown(event)"
+                  class="flex items-center gap-2 sm:gap-2.5 p-1 pr-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800/80 transition cursor-pointer focus:outline-none">
+            <img id="header-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250"
+                 alt="User Avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover ring-2 ring-blue-500/30 shrink-0">
+            <div class="hidden md:block text-left">
+              <div id="header-user-name" class="text-xs font-bold text-gray-900 dark:text-white leading-tight">Dimas Prasetyo</div>
+              <div id="header-user-role" class="badge badge-purple text-[10px] mt-0.5">Owner</div>
+            </div>
+            <i id="profile-dropdown-chevron" class="fa-solid fa-chevron-down text-[10px] text-gray-400 transition-transform duration-200 ml-0.5"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full mt-2 w-56 bg-white dark:bg-[#131b2e] rounded-2xl shadow-xl shadow-gray-900/15 dark:shadow-black/50 border border-gray-200/80 dark:border-gray-800 py-2 z-50">
+            <!-- Info User Ringkas -->
+            <div class="px-4 py-2.5 border-b border-gray-100 dark:border-gray-800">
+              <div id="dropdown-user-name" class="text-xs font-extrabold text-gray-900 dark:text-white truncate">Dimas Prasetyo</div>
+              <div id="dropdown-user-email" class="text-[11px] text-gray-400 truncate mt-0.5">owner@dimzzerp.com</div>
+              <div class="flex items-center justify-between gap-2 mt-1.5">
+                <span id="dropdown-user-role" class="badge badge-purple text-[9px]">Owner / Pemilik</span>
+                <span id="dropdown-session-timer" class="text-[10px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1" title="Otomatis logout jika tidak ada aktivitas selama 20 menit">
+                  <i class="fa-regular fa-clock text-[9px]"></i> 20 mnt
+                </span>
+              </div>
+            </div>
+
+            <!-- Menu List: Profile & Logout -->
+            <div class="p-1.5 space-y-1">
+              <button type="button" onclick="window.DimzzApp.openProfileModal()"
+                      class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">
+                <i class="fa-solid fa-user-circle text-sm w-4 text-center text-blue-500"></i>
+                <span>Profile</span>
+              </button>
+
+              <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
+
+              <button type="button" onclick="window.DimzzApp.closeProfileDropdown(); window.DimzzApp.logout();"
+                      class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer">
+                <i class="fa-solid fa-right-from-bracket text-sm w-4 text-center"></i>
+                <span>Logout</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- MAIN SCROLLABLE VIEW AREA -->
-    <main class="flex-1 overflow-y-auto p-4 md:p-8 main-content-wrapper">
-
-      <!-- ============================================================= -->
-      <!-- VIEW 0: CONSUMER LANDING PAGE (12 COLORFUL CRYPTO-STYLE CARDS)-->
-      <!-- Layout Identik media_1793694295716_e5e7d29e.png               -->
-      <!-- ============================================================= -->
-      <section id="view-landing" class="view-container space-y-6">
-
-        <!-- Announcement / Filter Banner -->
-        <div class="dimzz-card p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-blue-100 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/50 via-white to-indigo-50/40 dark:from-[#131b2e] dark:to-[#17223b]">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-extrabold uppercase tracking-wider">
-              <span>☕</span> Katalog Menu Dimzz Cafe & Roastery
-            </div>
-            <h2 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight">
-              Pilih Menu Favorit Anda
-            </h2>
-            <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 max-w-2xl">
-              Silakan pilih menu minuman & pastry favorit Anda. Klik tombol <strong>+ Pesan</strong> untuk menambahkan ke keranjang dan kirim order langsung via WhatsApp toko atau kasir!
-            </p>
-          </div>
-
-          <!-- Category Filter Pills matching screenshot look -->
-          <div class="flex items-center flex-wrap gap-2 shrink-0">
-            <button onclick="window.DimzzApp.filterLandingCategory('ALL')" class="category-filter-btn active" data-cat="ALL">
-              Semua Menu (12)
-            </button>
-            <button onclick="window.DimzzApp.filterLandingCategory('Kopi & Beans')" class="category-filter-btn" data-cat="Kopi & Beans">
-              Kopi & Beans
-            </button>
-            <button onclick="window.DimzzApp.filterLandingCategory('Kopi & Minuman')" class="category-filter-btn" data-cat="Kopi & Minuman">
-              Kopi & Minuman
-            </button>
-            <button onclick="window.DimzzApp.filterLandingCategory('Minuman Olahan')" class="category-filter-btn" data-cat="Minuman Olahan">
-              Minuman Olahan
-            </button>
-            <button onclick="window.DimzzApp.filterLandingCategory('Makanan & Pastry')" class="category-filter-btn" data-cat="Makanan & Pastry">
-              Pastry & Makanan
-            </button>
-          </div>
-        </div>
-
-        <!-- 12-Card Grid (4 rows x 3 columns) Identical to Qash/Qkit Cryptocurrency Dashboard -->
-        <div id="landing-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          <!-- Rendered dynamically by window.DimzzApp.renderLanding() -->
-        </div>
-
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 1: DASHBOARD (Identik layout di gambar)                   -->
-      <!-- ============================================================= -->
-      <section id="view-dashboard" class="view-container space-y-6 hidden">
-
-        <!-- ROW 1: TWO ANNOUNCEMENT / TIPS BANNER CARDS (Matching Image) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Banner 1: Tips Bisnis / Stok Opname -->
-          <div class="dimzz-card p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-1.5 flex items-center gap-2">
-                <span>💡</span> Tips Bisnis: Stok Opname Berkala
-              </h3>
-              <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                Kesesuaian stok fisik dan sistem menjaga akurasi HPP & Laba Rugi bisnis. Lakukan opname minimal sekali seminggu.
-              </p>
-            </div>
-            <div class="mt-4 flex items-center gap-3">
-              <input type="text" readonly value="https://dimzzerp.app/join/demo" class="bg-gray-100 dark:bg-gray-800 text-xs px-3 py-2 rounded-lg flex-1 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300">
-              <button onclick="window.DimzzApp.navigate('inventory')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition shadow-sm">
-                Cek Stok
-              </button>
-            </div>
-          </div>
-
-          <!-- Banner 2: CRM & Member Pelanggan Baru -->
-          <div class="dimzz-card p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-1.5 flex items-center gap-2">
-                <i class="fa-solid fa-user-plus text-blue-600"></i> CRM & Member Pelanggan
-              </h3>
-              <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                Daftarkan member baru, kelola tier loyalitas (VIP/Gold/Silver), pantau riwayat transaksi, dan kirim tagihan via WhatsApp.
-              </p>
-            </div>
-            <div class="mt-4 flex flex-wrap items-center gap-2.5">
-              <button onclick="window.DimzzApp.openCustomerModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition shadow-sm inline-flex items-center justify-center gap-2">
-                <i class="fa-solid fa-user-plus"></i> + Tambah Member Baru
-              </button>
-              <button onclick="window.DimzzApp.navigate('crm')" class="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-bold rounded-lg transition inline-flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-users"></i> Buka CRM & Pelanggan &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 2: THREE VIBRANT HERO CARDS WITH WAVE CHARTS (Matching Image) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Card 1: Orange Gradient (Total Penjualan) -->
-          <div class="hero-card-orange p-6 h-40 flex flex-col justify-between">
-            <div class="flex items-center gap-3 z-10">
-              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white text-lg font-bold backdrop-blur-sm">
-                <i class="fa-solid fa-cart-shopping"></i>
-              </div>
-              <div>
-                <div class="text-xs uppercase font-extrabold tracking-wider text-orange-100">Total Penjualan</div>
-                <div id="dash-gross-sales" class="text-2xl font-black font-mono tracking-tight text-white mt-0.5">Rp 0</div>
-              </div>
-            </div>
-            <div class="text-xs text-orange-100/90 font-medium z-10 flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-trend-up"></i> +14.8% vs bulan lalu
-            </div>
-            <!-- SVG Wave Silhouette Graphic -->
-            <svg class="hero-wave-bg" viewBox="0 0 500 150" preserveAspectRatio="none">
-              <path d="M0.00,49.98 C149.99,150.00 349.81,-49.98 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.18);"></path>
-              <path d="M0.00,80.00 C180.00,160.00 310.00,20.00 500.00,70.00 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.22);"></path>
-            </svg>
-          </div>
-
-          <!-- Card 2: Dark Charcoal/Black Gradient (Laba Kotor / Profit) -->
-          <div class="hero-card-dark p-6 h-40 flex flex-col justify-between">
-            <div class="flex items-center gap-3 z-10">
-              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white text-lg font-bold backdrop-blur-sm">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-              <div>
-                <div class="text-xs uppercase font-extrabold tracking-wider text-gray-300">Laba Kotor (Gross Profit)</div>
-                <div id="dash-gross-profit" class="text-2xl font-black font-mono tracking-tight text-white mt-0.5">Rp 0</div>
-              </div>
-            </div>
-            <div id="dash-profit-margin" class="text-xs text-gray-300 font-medium z-10">
-              Margin: 0% | Bersih: Rp 0
-            </div>
-            <!-- SVG Wave Silhouette Graphic -->
-            <svg class="hero-wave-bg" viewBox="0 0 500 150" preserveAspectRatio="none">
-              <path d="M0.00,60.00 C120.00,130.00 380.00,-20.00 500.00,60.00 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.08);"></path>
-              <path d="M0.00,90.00 C200.00,140.00 290.00,40.00 500.00,85.00 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.12);"></path>
-            </svg>
-          </div>
-
-          <!-- Card 3: Emerald Green Gradient (Total Kas & Saldo) -->
-          <div class="hero-card-green p-6 h-40 flex flex-col justify-between">
-            <div class="flex items-center gap-3 z-10">
-              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white text-lg font-bold backdrop-blur-sm">
-                <i class="fa-solid fa-wallet"></i>
-              </div>
-              <div>
-                <div class="text-xs uppercase font-extrabold tracking-wider text-emerald-100">Kas & Saldo Bank</div>
-                <div id="dash-cash-balance" class="text-2xl font-black font-mono tracking-tight text-white mt-0.5">Rp 0</div>
-              </div>
-            </div>
-            <div id="dash-cash-subtext" class="text-xs text-emerald-100/90 font-medium z-10 truncate">
-              Kas Toko + Rekening Bank
-            </div>
-            <!-- SVG Wave Silhouette Graphic -->
-            <svg class="hero-wave-bg" viewBox="0 0 500 150" preserveAspectRatio="none">
-              <path d="M0.00,45.00 C160.00,140.00 330.00,-30.00 500.00,45.00 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.18);"></path>
-              <path d="M0.00,75.00 C190.00,150.00 320.00,30.00 500.00,70.00 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.22);"></path>
-            </svg>
-          </div>
-        </div>
-
-        <!-- ROW 3: THREE BOTTOM WIDGETS (Matching Image) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          
-          <!-- Widget 1: Blue Welcome Card (Matching Jannatul Maowa Card) -->
-          <div class="lg:col-span-3 welcome-widget-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-full ring-2 ring-white/50 p-0.5 overflow-hidden mb-3">
-                <img id="dash-welcome-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" class="w-full h-full object-cover rounded-full">
-              </div>
-              <h3 class="text-lg font-bold text-white">Selamat Datang,</h3>
-              <h4 id="dash-welcome-name" class="text-base font-extrabold text-blue-100 truncate">Dimas Prasetyo!</h4>
-              <p id="dash-welcome-role" class="text-xs text-blue-200 mt-0.5 mb-4 font-medium">Role: OWNER • Akses Penuh</p>
-
-              <!-- Checklist Items with icons (Matching image) -->
-              <div class="space-y-2">
-                <div class="checklist-pill">
-                  <i class="fa-solid fa-circle-check text-emerald-300"></i>
-                  <span>Akun Terverifikasi</span>
-                </div>
-                <div id="dash-checklist-stock" class="checklist-pill cursor-pointer" onclick="window.DimzzApp.navigate('inventory')">
-                  <i class="fa-solid fa-triangle-exclamation text-amber-300"></i>
-                  <span>Cek Stok Menipis</span>
-                </div>
-                <div id="dash-checklist-debt" class="checklist-pill cursor-pointer" onclick="window.DimzzApp.navigate('crm')">
-                  <i class="fa-solid fa-clock text-amber-300"></i>
-                  <span>Tagihan Piutang</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/20 text-[11px] text-blue-200">
-              Sistem Aktif & Terlindungi Database
-            </div>
-          </div>
-
-          <!-- Widget 2: "Quick Trade" -> Transaksi Cepat (POS Kasir Mini) (Matching Image) -->
-          <div class="lg:col-span-4 dimzz-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Transaksi Cepat (POS)</h3>
-                <span class="badge badge-info text-[10px]">Kasir Mini</span>
-              </div>
-
-              <!-- Product Selector -->
-              <div class="space-y-3.5">
-                <div>
-                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pilih Produk</label>
-                  <select id="quick-sale-product" onchange="window.DimzzApp.updateQuickSaleTotal()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs text-gray-800 dark:text-gray-100 p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500">
-                    <!-- Populated dynamically -->
-                  </select>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Jumlah (Qty)</label>
-                    <input type="number" id="quick-sale-qty" value="1" min="1" oninput="window.DimzzApp.updateQuickSaleTotal()" 
-                           class="w-full bg-gray-50 dark:bg-gray-800 text-xs font-bold text-gray-800 dark:text-gray-100 p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Total Bayar</label>
-                    <div id="quick-sale-total" class="bg-gray-100 dark:bg-gray-800/50 p-2.5 rounded-xl text-xs font-mono font-black text-blue-600 dark:text-blue-400">
-                      Rp 0
-                    </div>
-                  </div>
-                </div>
-
-                <div class="text-[11px] text-gray-400 flex items-center justify-between pt-1">
-                  <span>Metode: <span class="font-bold text-gray-700 dark:text-gray-300">Tunai (Cash)</span></span>
-                  <span class="text-emerald-600 font-semibold">Stok Langsung Terpotong</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Green "Exchange Now" Style Button -->
-            <button id="btn-quick-sale-submit" class="w-full mt-5 btn-quick-exchange text-sm flex items-center justify-center gap-2 shadow-sm">
-              <i class="fa-solid fa-receipt"></i> Bayar & Cetak Invoice
-            </button>
-          </div>
-
-          <!-- Widget 3: "Balance" & Donut Breakdown (Matching Image) -->
-          <div class="lg:col-span-5 dimzz-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Komposisi Penjualan</h3>
-                <span class="text-xs text-gray-400 font-medium">Per Kategori</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                <!-- Donut Chart Canvas / SVG -->
-                <div class="sm:col-span-5 flex flex-col items-center justify-center">
-                  <div class="relative w-32 h-32 flex items-center justify-center">
-                    <svg viewBox="0 0 36 36" class="w-full h-full transform -rotate-90">
-                      <!-- Background circle -->
-                      <path class="text-gray-100 dark:text-gray-800" stroke-width="4.5" stroke="currentColor" fill="none"
-                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                      <!-- Segment 1: Orange -->
-                      <path class="text-orange-500" stroke-dasharray="45, 100" stroke-width="4.5" stroke="currentColor" fill="none"
-                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                      <!-- Segment 2: Green -->
-                      <path class="text-emerald-500" stroke-dashoffset="-45" stroke-dasharray="30, 100" stroke-width="4.5" stroke="currentColor" fill="none"
-                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                      <!-- Segment 3: Blue -->
-                      <path class="text-blue-500" stroke-dashoffset="-75" stroke-dasharray="25, 100" stroke-width="4.5" stroke="currentColor" fill="none"
-                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="absolute inset-0 flex items-center justify-center flex-col">
-                      <span class="text-[10px] uppercase font-bold text-gray-400">Kategori</span>
-                      <span class="text-xs font-black text-gray-800 dark:text-white">Bisnis</span>
-                    </div>
-                  </div>
-                  <div id="dash-donut-total-text" class="text-xs font-bold text-gray-800 dark:text-gray-200 text-center mt-2 font-mono">
-                    Total Omset = Rp 0
-                  </div>
-                </div>
-
-                <!-- Category List with Icons (Matching Bitcoin, Tether, Tezos list in image) -->
-                <div id="dash-category-list" class="sm:col-span-7 space-y-1">
-                  <!-- Populated dynamically -->
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400 text-right">
-              Data terupdate realtime dari transaksi
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 4: INTERACTIVE SALES TREND & RECENT TRANSACTIONS -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- 7-Day Trend Chart -->
-          <div class="lg:col-span-7 dimzz-card p-6">
-            <div class="flex justify-between items-center mb-4">
-              <div>
-                <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Grafik Penjualan 7 Hari Terakhir</h3>
-                <p class="text-xs text-gray-400">Pantau pertumbuhan omset harian bisnis Anda</p>
-              </div>
-              <button onclick="window.DimzzApp.navigate('pos')" class="px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-xs font-bold transition">
-                + Buka Kasir POS
-              </button>
-            </div>
-            <div class="h-64">
-              <canvas id="sales-trend-canvas"></canvas>
-            </div>
-          </div>
-
-          <!-- Low Stock Warnings -->
-          <div class="lg:col-span-5 dimzz-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-3">
-                <h3 class="text-base font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-                  <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Peringatan Stok Menipis
-                </h3>
-                <span class="text-xs text-gray-400">Batas Minimum</span>
-              </div>
-              <div id="dash-low-stock-list" class="space-y-2 overflow-y-auto max-h-56 pr-1">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-            <div class="pt-3 border-t border-gray-100 dark:border-gray-800">
-              <button onclick="window.DimzzApp.openPurchaseModalForSKU()" class="w-full py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 text-gray-700 dark:text-gray-300 text-xs font-bold rounded-xl transition">
-                + Buat Pembelian / Restock Supplier
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ROW 5: RECENT TRANSACTIONS TABLE -->
-        <div class="dimzz-card p-6">
-          <div class="flex justify-between items-center mb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Riwayat Transaksi Penjualan Terakhir</h3>
-              <p class="text-xs text-gray-400">Faktur penjualan yang baru saja dicatat</p>
-            </div>
-            <button onclick="window.DimzzApp.navigate('pos')" class="text-xs text-blue-600 hover:underline font-bold">
-              Lihat Kasir POS &rarr;
-            </button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full dimzz-table text-left">
-              <thead>
-                <tr>
-                  <th>No Faktur</th>
-                  <th>Tanggal</th>
-                  <th>Pelanggan</th>
-                  <th class="text-right">Total Transaksi</th>
-                  <th>Status & Metode</th>
-                  <th class="text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="dash-recent-sales-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 2: PENJUALAN & KASIR POS                                  -->
-      <!-- ============================================================= -->
-      <section id="view-pos" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Kasir & Penjualan (POS)</h2>
-            <p class="text-xs text-gray-400">Pilih produk, proses transaksi, dan cetak invoice langsung dalam format PDF.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="window.DimzzApp.openCustomerModal()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 transition">
-              + Pelanggan Baru
-            </button>
-          </div>
-        </div>
-
-        <!-- Grid: Products on Left, Cart on Right -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          <!-- Product Catalog Section -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center gap-3 bg-white dark:bg-[#131b2e] p-3 rounded-xl border border-gray-200 dark:border-gray-800">
-              <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm pl-2"></i>
-              <input type="text" oninput="window.DimzzApp.renderPOSProducts(this.value)" placeholder="Cari nama barang atau SKU..." class="bg-transparent text-sm w-full focus:outline-none">
-            </div>
-
-            <!-- Product Cards Grid -->
-            <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-h-[600px] overflow-y-auto pr-1">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Cart Section -->
-          <div class="lg:col-span-5 dimzz-card p-5 space-y-4">
-            <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800">
-              <h3 class="font-bold text-gray-900 dark:text-white text-base flex items-center gap-2">
-                <i class="fa-solid fa-cart-shopping text-blue-600"></i> Keranjang Kasir
-              </h3>
-              <button onclick="window.SalesManager.clearCart(); window.DimzzApp.renderPOSCart();" class="text-xs text-red-500 hover:underline">
-                Kosongkan
-              </button>
-            </div>
-
-            <!-- Customer Picker -->
-            <div>
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pelanggan</label>
-              <select id="pos-customer-select" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
-                <!-- Populated dynamically -->
-              </select>
-            </div>
-
-            <!-- Cart Items List -->
-            <div id="pos-cart-items" class="space-y-2 max-h-72 overflow-y-auto pr-1">
-              <!-- Populated dynamically -->
-            </div>
-
-            <!-- Cart Summary & Checkout -->
-            <div class="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2 text-sm">
-              <div class="flex justify-between text-gray-500 text-xs">
-                <span>Subtotal</span>
-                <span id="pos-cart-subtotal" class="font-mono font-bold">Rp 0</span>
-              </div>
-              <div class="flex justify-between text-base font-black text-gray-900 dark:text-white pt-2 border-t border-gray-100 dark:border-gray-800">
-                <span>Total Bayar</span>
-                <span id="pos-cart-grandtotal" class="font-mono text-blue-600 text-lg">Rp 0</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <button onclick="window.DimzzApp.openPOSCheckoutModal()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
-              <i class="fa-solid fa-circle-check"></i> Proses Pembayaran & Cetak
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 3: PEMBELIAN & RESTOCK SUPPLIER                          -->
-      <!-- ============================================================= -->
-      <section id="view-purchases" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Pencatatan Pembelian Supplier</h2>
-            <p class="text-xs text-gray-400">Setiap pembelian otomatis menambah stok dan menghitung ulang HPP menggunakan metode Rata-Rata Tertimbang.</p>
-          </div>
-          <button onclick="window.DimzzApp.openPurchaseModalForSKU()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
-            <i class="fa-solid fa-plus"></i> Catat Pembelian Baru
-          </button>
-        </div>
-
-        <div class="dimzz-card p-6">
-          <div class="overflow-x-auto">
-            <table class="w-full dimzz-table text-left">
-              <thead>
-                <tr>
-                  <th>No PO / ID</th>
-                  <th>Tanggal</th>
-                  <th>Supplier</th>
-                  <th>Item Pembelian</th>
-                  <th class="text-right">Total Nominal</th>
-                  <th>Status Bayar</th>
-                  <th>Dicatat Oleh</th>
-                </tr>
-              </thead>
-              <tbody id="purchases-table-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 4: STOK BARANG & STOK OPNAME                             -->
-      <!-- ============================================================= -->
-      <section id="view-inventory" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Katalog Stok & Stok Opname</h2>
-            <p class="text-xs text-gray-400">Pantau stok fisik, HPP (Harga Pokok Penjualan), margin keuntungan, dan lakukan penyesuaian stok opname.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="window.DimzzApp.openProductModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
-              <i class="fa-solid fa-plus"></i> Tambah Barang
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter bar -->
-        <div class="flex flex-wrap items-center gap-3 bg-white dark:bg-[#131b2e] p-3 rounded-xl border border-gray-200 dark:border-gray-800">
-          <button onclick="window.ProductManager.lowStockOnly = !window.ProductManager.lowStockOnly; window.DimzzApp.renderInventory(); this.classList.toggle('bg-red-500'); this.classList.toggle('text-white');" class="px-3 py-1.5 rounded-lg border border-red-300 text-red-600 text-xs font-bold hover:bg-red-50 transition">
-            <i class="fa-solid fa-filter"></i> Hanya Stok Menipis
-          </button>
-          <span class="text-xs text-gray-400">|</span>
-          <span class="text-xs text-gray-500">Kalkulasi HPP otomatis diperbarui saat ada pembelian baru.</span>
-        </div>
-
-        <div class="dimzz-card p-6">
-          <div class="overflow-x-auto">
-            <table class="w-full dimzz-table text-left">
-              <thead>
-                <tr>
-                  <th>SKU</th>
-                  <th>Nama Barang</th>
-                  <th>Kategori</th>
-                  <th class="text-center">Sisa Stok</th>
-                  <th class="text-right">HPP (Modal)</th>
-                  <th class="text-right">Harga Jual</th>
-                  <th class="text-center">Margin %</th>
-                  <th class="text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="inventory-table-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 5: LAPORAN KEUANGAN (LABA RUGI & NERACA AKUNTANSI)       -->
-      <!-- ============================================================= -->
-      <section id="view-reports" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Laporan Keuangan Standar Akuntansi</h2>
-            <p class="text-xs text-gray-400">Laporan Laba Rugi Komprehensif dan Neraca Keuangan (Balance Sheet) sesuai prinsip akuntansi.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="window.DimzzApp.openAddExpenseModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-              <i class="fa-solid fa-plus"></i> Tambah Beban Operasional
-            </button>
-            <button onclick="window.print()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 transition flex items-center gap-1.5">
-              <i class="fa-solid fa-print"></i> Cetak Laporan
-            </button>
-          </div>
-        </div>
-
-        <!-- Period Filter Pills -->
-        <div class="flex flex-wrap items-center gap-2 bg-white dark:bg-[#131b2e] p-2 rounded-xl border border-gray-200 dark:border-gray-800">
-          <button data-period="today" onclick="window.DimzzApp.setReportPeriod('today')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
-            Hari Ini
-          </button>
-          <button data-period="week" onclick="window.DimzzApp.setReportPeriod('week')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
-            Minggu Ini
-          </button>
-          <button data-period="month" onclick="window.DimzzApp.setReportPeriod('month')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition">
-            Bulan Ini
-          </button>
-          <button data-period="year" onclick="window.DimzzApp.setReportPeriod('year')" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
-            Tahun Ini
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          
-          <!-- 1. LAPORAN LABA RUGI (INCOME STATEMENT) -->
-          <div class="dimzz-card p-6 space-y-4">
-            <div class="border-b border-gray-200 dark:border-gray-700 pb-3 flex justify-between items-center">
-              <div>
-                <h3 class="text-lg font-black text-gray-900 dark:text-white">Laporan Laba Rugi</h3>
-                <span class="text-xs text-gray-400">Income Statement</span>
-              </div>
-              <span id="rep-net-margin" class="badge badge-success text-xs font-mono font-bold">Margin Bersih: 0%</span>
-            </div>
-
-            <!-- Revenue -->
-            <div class="space-y-1.5 text-xs">
-              <div class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">I. Pendapatan Penjualan</div>
-              <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                <span>Penjualan Kotor</span>
-                <span id="rep-rev-gross" class="font-mono">Rp 0</span>
-              </div>
-              <div class="flex justify-between pl-3 text-red-500">
-                <span>Potongan / Diskon Penjualan</span>
-                <span id="rep-rev-discount" class="font-mono">-Rp 0</span>
-              </div>
-              <div class="flex justify-between pl-3 font-bold text-gray-800 dark:text-gray-200 pt-1 border-t border-dashed border-gray-200 dark:border-gray-700">
-                <span>Pendapatan Bersih (Net Sales)</span>
-                <span id="rep-rev-net" class="font-mono">Rp 0</span>
-              </div>
-            </div>
-
-            <!-- HPP -->
-            <div class="space-y-1.5 text-xs pt-2">
-              <div class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">II. Harga Pokok Penjualan (HPP)</div>
-              <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                <span>HPP Barang Terjual (Weighted Average)</span>
-                <span id="rep-hpp" class="font-mono text-red-600">(Rp 0)</span>
-              </div>
-            </div>
-
-            <!-- Gross Profit -->
-            <div class="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl flex justify-between items-center text-sm font-bold text-blue-900 dark:text-blue-200">
-              <div>
-                <div>III. LABA KOTOR (Gross Profit)</div>
-                <div id="rep-gross-margin" class="text-[11px] font-normal text-blue-700 dark:text-blue-400">Margin: 0%</div>
-              </div>
-              <span id="rep-gross-profit" class="text-base font-mono font-black text-blue-600 dark:text-blue-400">Rp 0</span>
-            </div>
-
-            <!-- Operating Expenses -->
-            <div class="space-y-1.5 text-xs pt-1">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider text-[11px]">IV. Beban Operasional</span>
-                <button onclick="window.DimzzApp.openAddExpenseModal()" class="text-[11px] text-blue-600 font-bold hover:underline">+ Beban</button>
-              </div>
-              <div id="rep-expenses-list" class="space-y-1 pl-3">
-                <!-- Populated dynamically -->
-              </div>
-              <div class="flex justify-between pl-3 font-bold text-gray-800 dark:text-gray-200 pt-1 border-t border-dashed border-gray-200 dark:border-gray-700">
-                <span>Total Beban Operasional</span>
-                <span id="rep-total-expenses" class="font-mono text-red-600">(Rp 0)</span>
-              </div>
-            </div>
-
-            <!-- Net Profit -->
-            <div class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl flex justify-between items-center">
-              <div>
-                <div class="text-xs uppercase font-extrabold text-emerald-800 dark:text-emerald-300 tracking-wider">V. LABA BERSIH (Net Profit)</div>
-                <div class="text-[11px] text-emerald-600 dark:text-emerald-400">Keuntungan Bersih Usaha Berjalan</div>
-              </div>
-              <span id="rep-net-profit" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">Rp 0</span>
-            </div>
-          </div>
-
-          <!-- 2. LAPORAN NERACA (BALANCE SHEET) -->
-          <div class="dimzz-card p-6 space-y-4">
-            <div class="border-b border-gray-200 dark:border-gray-700 pb-3 flex justify-between items-center">
-              <div>
-                <h3 class="text-lg font-black text-gray-900 dark:text-white">Laporan Neraca</h3>
-                <span class="text-xs text-gray-400">Balance Sheet (Posisi Keuangan)</span>
-              </div>
-              <div id="rep-bs-balance-badge">
-                <span class="badge badge-success">✓ SEIMBANG</span>
-              </div>
-            </div>
-
-            <!-- Aktiva (Aset) -->
-            <div class="space-y-2 text-xs">
-              <div class="font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider text-xs border-b border-gray-100 dark:border-gray-800 pb-1">
-                ASET (AKTIVA)
-              </div>
-              <div class="pl-2 space-y-1">
-                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Aset Lancar:</div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Kas Tunai & Bank</span>
-                  <span id="rep-bs-kas" class="font-mono">Rp 0</span>
-                </div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Piutang Usaha Pelanggan</span>
-                  <span id="rep-bs-piutang" class="font-mono">Rp 0</span>
-                </div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Persediaan Barang (Stok x HPP)</span>
-                  <span id="rep-bs-persediaan" class="font-mono">Rp 0</span>
-                </div>
-                <div class="flex justify-between pl-3 font-semibold text-gray-700 dark:text-gray-300 pt-1">
-                  <span>Total Aset Lancar</span>
-                  <span id="rep-bs-total-lancar" class="font-mono">Rp 0</span>
-                </div>
-              </div>
-
-              <div class="pl-2 space-y-1 pt-1">
-                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Aset Tetap:</div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Peralatan & Inventaris Toko</span>
-                  <span id="rep-bs-aset-tetap" class="font-mono">Rp 0</span>
-                </div>
-              </div>
-
-              <div class="p-2.5 bg-gray-50 dark:bg-gray-800/80 rounded-lg flex justify-between font-extrabold text-gray-900 dark:text-white text-sm">
-                <span>TOTAL ASET (AKTIVA)</span>
-                <span id="rep-bs-total-aset" class="font-mono text-blue-600">Rp 0</span>
-              </div>
-            </div>
-
-            <!-- Pasiva (Kewajiban & Ekuitas) -->
-            <div class="space-y-2 text-xs pt-2">
-              <div class="font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wider text-xs border-b border-gray-100 dark:border-gray-800 pb-1">
-                KEWAJIBAN & EKUITAS (PASIVA)
-              </div>
-              <div class="pl-2 space-y-1">
-                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Kewajiban (Liabilitas):</div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Hutang Usaha ke Supplier</span>
-                  <span id="rep-bs-hutang" class="font-mono">Rp 0</span>
-                </div>
-              </div>
-
-              <div class="pl-2 space-y-1 pt-1">
-                <div class="font-semibold text-gray-600 dark:text-gray-400 text-[11px]">Ekuitas (Modal):</div>
-                <div class="flex justify-between pl-3 text-gray-600 dark:text-gray-400">
-                  <span>• Modal Awal Disetor Pemilik</span>
-                  <span id="rep-bs-modal" class="font-mono">Rp 0</span>
-                </div>
-                <div class="flex justify-between pl-3 text-emerald-600 font-semibold">
-                  <span>• Laba Bersih Periode Berjalan</span>
-                  <span id="rep-bs-laba-berjalan" class="font-mono">Rp 0</span>
-                </div>
-              </div>
-
-              <div class="p-2.5 bg-gray-50 dark:bg-gray-800/80 rounded-lg flex justify-between font-extrabold text-gray-900 dark:text-white text-sm">
-                <span>TOTAL KEWAJIBAN & EKUITAS</span>
-                <span id="rep-bs-total-pasiva" class="font-mono text-blue-600">Rp 0</span>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 6: CRM (CUSTOMER RELATIONSHIP MANAGEMENT)                -->
-      <!-- ============================================================= -->
-      <section id="view-crm" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Manajemen Hubungan Pelanggan (CRM)</h2>
-            <p class="text-xs text-gray-400">Database pelanggan, riwayat belanja (LTV), tier loyalty, status piutang, dan penagihan cepat via WhatsApp.</p>
-          </div>
-          <button onclick="window.DimzzApp.openCustomerModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
-            <i class="fa-solid fa-user-plus"></i> Tambah Pelanggan
-          </button>
-        </div>
-
-        <div class="dimzz-card p-6">
-          <div class="overflow-x-auto">
-            <table class="w-full dimzz-table text-left">
-              <thead>
-                <tr>
-                  <th>ID Customer</th>
-                  <th>Nama Pelanggan</th>
-                  <th>WhatsApp / HP</th>
-                  <th>Tier Loyalitas</th>
-                  <th class="text-right">Total Belanja (LTV)</th>
-                  <th class="text-right">Sisa Piutang</th>
-                  <th class="text-center">Aksi & WA</th>
-                </tr>
-              </thead>
-              <tbody id="crm-table-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 7: MANAJEMEN USER & ROLE (OWNER ONLY)                    -->
-      <!-- ============================================================= -->
-      <section id="view-users" class="view-container hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Manajemen Pengguna & Multi-Role</h2>
-            <p class="text-xs text-gray-400">Kelola akun Owner dan Karyawan/Kasir. ID dan password disimpan aman di database.</p>
-          </div>
-          <button onclick="window.DimzzApp.openAddUserModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
-            <i class="fa-solid fa-user-shield"></i> Tambah Karyawan Baru
-          </button>
-        </div>
-
-        <div class="dimzz-card p-6">
-          <div class="overflow-x-auto">
-            <table class="w-full dimzz-table text-left">
-              <thead>
-                <tr>
-                  <th>ID Pengguna</th>
-                  <th>Nama & Email</th>
-                  <th>Role Hak Akses</th>
-                  <th>No WhatsApp</th>
-                  <th>Status Akun</th>
-                  <th class="text-center">Aksi Status</th>
-                </tr>
-              </thead>
-              <tbody id="users-table-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- VIEW 8: PENGATURAN TOKO & GOOGLE SHEETS SYNC (OWNER ONLY)     -->
-      <!-- ============================================================= -->
-      <section id="view-settings" class="view-container hidden space-y-6">
-        <!-- Restricted Banner for Non-Owner -->
-        <div id="settings-restricted-message" class="hidden p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-2xl text-center">
-          <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-sm">
-            <i class="fa-solid fa-lock"></i>
-          </div>
-          <h3 class="text-lg font-black text-amber-900 dark:text-amber-200">Akses Terbatas: Khusus Pemilik Usaha (Owner)</h3>
-          <p class="text-xs text-amber-700 dark:text-amber-300 mt-1 max-w-md mx-auto leading-relaxed">
-            Halaman pengaturan profil bisnis, koneksi database Google Sheets, dan pencadangan data hanya dapat diakses oleh akun Owner. Karyawan/Kasir tidak memiliki izin untuk melihat atau mengubah konfigurasi ini.
-          </p>
-          <button onclick="window.DimzzApp.navigate('dashboard')" class="mt-4 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
-            Kembali ke Dashboard
-          </button>
-        </div>
-
-        <div id="settings-content-wrapper" class="space-y-6">
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Pengaturan & Sinkronisasi Cloud</h2>
-            <p class="text-xs text-gray-400">Atur profil bisnis Anda dan sambungkan DimzzERP dengan Google Sheets / Google Apps Script.</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          
-          <!-- Google Sheets Connector Card -->
-          <div class="dimzz-card p-6 space-y-4">
-            <div class="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white text-lg">
-                <i class="fa-solid fa-file-excel"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-gray-900 dark:text-white">Koneksi Google Sheets & Apps Script</h3>
-                <p class="text-xs text-gray-400">Jadikan spreadsheet Anda sebagai database cloud realtime</p>
-              </div>
-            </div>
-
-            <div id="settings-sheets-status">
-              <!-- Populated dynamically -->
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">URL Web App Google Apps Script</label>
-              <input type="text" id="set-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" 
-                     class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 font-mono">
-              <p class="text-[11px] text-gray-400 mt-1">Dapatkan URL ini dari menu Deploy > New Deployment di Google Apps Script editor Anda.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2">
-              <button onclick="window.DimzzApp.testGoogleSheetsConnection()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                <i class="fa-solid fa-plug"></i> Test & Sambungkan
-              </button>
-              <button onclick="window.DimzzApp.pushToGoogleSheets()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                <i class="fa-solid fa-upload"></i> Unggah Data (Push)
-              </button>
-              <button onclick="window.DimzzApp.pullFromGoogleSheets()" class="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold hover:bg-gray-200 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-download"></i> Tarik Data (Pull)
-              </button>
-              <button onclick="window.DimzzApp.fixSheetsStructure()" class="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 rounded-xl text-xs font-bold hover:bg-indigo-100 transition flex items-center gap-1.5" title="Rapikan Header Kolom & Data yang Bergeser di Google Sheets">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Rapikan Kolom Sheets
-              </button>
-            </div>
-
-            <div class="bg-gray-50 dark:bg-gray-800/50 p-3.5 rounded-xl text-xs text-gray-500 leading-relaxed border border-gray-100 dark:border-gray-800">
-              <span class="font-bold text-gray-700 dark:text-gray-300">File Backend Tersedia:</span> File <code class="bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded text-blue-600">Code.gs</code> dan panduan lengkap sudah dibuat di folder <code class="bg-gray-200 dark:bg-gray-700 px-1 py-0.5 rounded">google-apps-script/</code> pada project ini!
-            </div>
-          </div>
-
-          <!-- Store Profile & Database Backup Card -->
-          <div class="space-y-6">
-            <div class="dimzz-card p-6 space-y-3.5">
-              <h3 class="text-base font-extrabold text-gray-900 dark:text-white pb-2 border-b border-gray-100 dark:border-gray-800">Profil Bisnis & Kop Invoice</h3>
-              
-              <div>
-                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Toko / Perusahaan</label>
-                <input type="text" id="set-company-name" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alamat Lengkap</label>
-                <input type="text" id="set-company-address" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No Telp / WA</label>
-                  <input type="text" id="set-company-phone" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email Toko</label>
-                  <input type="email" id="set-company-email" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none">
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Kaki Invoice (Footer)</label>
-                <textarea id="set-invoice-footer" rows="2" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none"></textarea>
-              </div>
-
-              <button onclick="window.DimzzApp.saveCompanySettings()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
-                Simpan Perubahan Profil
-              </button>
-            </div>
-
-            <!-- Database Backup & Restore -->
-            <div class="dimzz-card p-6 space-y-3">
-              <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">Backup & Restore Offline (JSON)</h3>
-              <p class="text-xs text-gray-400">Unduh cadangan data lokal atau reset ke data sample bawaan.</p>
-              
-              <div class="flex flex-wrap gap-2">
-                <button onclick="window.DimzzApp.exportDatabaseBackup()" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-download"></i> Unduh File Backup JSON
-                </button>
-                <label class="px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-upload"></i> Pulihkan dari JSON
-                  <input type="file" accept=".json" onchange="window.DimzzApp.importDatabaseBackup(this)" class="hidden">
-                </label>
-                <button onclick="window.DimzzApp.resetDatabaseSample()" class="px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl text-xs font-bold transition">
-                  Reset ke Data Sample
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        </div>
-      </section>
-
+    <!-- MAIN SCROLLABLE VIEW AREA (Modul HTML dimuat otomatis secara lazy-load ke sini) -->
+    <main id="app-views-container" class="flex-1 overflow-y-auto p-4 md:p-8 main-content-wrapper relative">
+      <div id="module-loading-indicator" class="hidden py-16 flex flex-col items-center justify-center text-gray-400 gap-2">
+        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-500"></i>
+        <span class="text-xs font-semibold">Memuat menu...</span>
+      </div>
     </main>
 
     <!-- MOBILE BOTTOM NAVIGATION (Khusus Tampilan HP / Smartphone) -->
     <nav class="mobile-bottom-nav">
       <button class="dimzz-nav-btn active" data-nav="landing" title="Menu Konsumen">
         <i class="fa-solid fa-store"></i>
+        <span class="nav-label">Menu</span>
       </button>
       <button class="dimzz-nav-btn auth-only hidden" data-nav="dashboard" title="Dashboard">
         <i class="fa-solid fa-house"></i>
+        <span class="nav-label">Home</span>
       </button>
       <button class="dimzz-nav-btn auth-only hidden" data-nav="pos" title="Kasir & POS">
         <i class="fa-solid fa-cash-register"></i>
+        <span class="nav-label">Kasir</span>
       </button>
       <button class="dimzz-nav-btn auth-only hidden" data-nav="inventory" title="Stok">
         <i class="fa-solid fa-boxes-stacked"></i>
+        <span class="nav-label">Stok</span>
       </button>
       <button class="dimzz-nav-btn auth-only hidden" data-nav="crm" title="CRM">
         <i class="fa-solid fa-user-tag"></i>
+        <span class="nav-label">CRM</span>
+      </button>
+      <button type="button" id="btn-bottom-login" onclick="window.DimzzApp.showLoginModal()" class="dimzz-nav-btn text-blue-400" title="Login Petugas">
+        <i class="fa-solid fa-key"></i>
+        <span class="nav-label">Login</span>
+      </button>
+      <button type="button" id="btn-bottom-logout" onclick="window.DimzzApp.logout()" class="dimzz-nav-btn text-rose-400 auth-only hidden" title="Keluar">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span class="nav-label">Keluar</span>
       </button>
     </nav>
   </div>
 
-  <!-- FLOATING CONSUMER CART PILL (MUNCUL JIKA ADA ITEM DIPILIH) -->
-  <div id="consumer-cart-pill" onclick="window.DimzzApp.openConsumerCheckoutModal()" class="consumer-cart-pill hidden">
-    <div class="w-9 h-9 rounded-full bg-white text-blue-600 flex items-center justify-center font-bold text-sm shadow">
-      <i class="fa-solid fa-bag-shopping"></i>
-    </div>
-    <div>
-      <div class="text-[10px] font-bold text-blue-100 uppercase tracking-wider">Keranjang Pesanan</div>
-      <div class="text-sm font-black font-mono leading-tight"><span id="cart-item-count">0</span> Menu • <span id="cart-total-amount">Rp 0</span></div>
-    </div>
-    <div class="pl-2 border-l border-white/30 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
-      Pesan <i class="fa-solid fa-arrow-right text-xs"></i>
-    </div>
-  </div>
+  <!-- MOUNT POINT FOR LAZY-LOADED MODULE MODALS & FLOATING ELEMENTS -->
+  <div id="app-modals-container"></div>
 
   <!-- ================================================================= -->
-  <!-- MODALS SECTION                                                    -->
+  <!-- GLOBAL MODALS (LOGIN & INVOICE PREVIEW)                           -->
   <!-- ================================================================= -->
 
-  <!-- 0. CONSUMER CHECKOUT & ORDER MODAL (WHATSAPP & KASIR DISPATCH) -->
-  <div id="modal-consumer-checkout" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[92vh] flex flex-col">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 shrink-0 mb-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md">
-            <i class="fa-solid fa-bag-shopping"></i>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Pesanan Menu Konsumen</h3>
-            <p class="text-[11px] text-gray-500 dark:text-gray-400">Konfirmasi pesanan Anda sebelum dikirim ke Kasir / WA</p>
-          </div>
-        </div>
-        <button onclick="window.DimzzApp.closeModal('modal-consumer-checkout')" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 hover:text-gray-600 flex items-center justify-center transition">✕</button>
-      </div>
-
-      <!-- Item List Container -->
-      <div id="consumer-cart-items-list" class="space-y-2.5 overflow-y-auto max-h-52 pr-1 mb-4 flex-1">
-        <!-- Rendered items with [+] [-] [Trash] -->
-      </div>
-
-      <!-- Total & Summary -->
-      <div class="p-3.5 bg-blue-50 dark:bg-blue-950/40 rounded-xl flex justify-between items-center mb-4 border border-blue-100 dark:border-blue-900/40">
-        <span class="text-xs font-bold text-blue-900 dark:text-blue-200 uppercase tracking-wider">Total Pembayaran:</span>
-        <span id="consumer-checkout-total" class="text-xl font-black font-mono text-blue-600 dark:text-blue-400">Rp 0</span>
-      </div>
-
-      <!-- Customer Form -->
-      <form id="form-consumer-checkout" onsubmit="event.preventDefault(); window.DimzzApp.submitConsumerOrderWhatsApp();" class="space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Pemesan</label>
-            <input type="text" id="cust-order-name" required placeholder="Nama Anda" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No WhatsApp</label>
-            <input type="tel" id="cust-order-phone" required placeholder="081234567890" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tipe Pesanan</label>
-            <select id="cust-order-type" onchange="window.DimzzApp.toggleTableNumberInput()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-              <option value="Dine In">Dine In (Makan di Tempat)</option>
-              <option value="Take Away">Take Away (Bungkus Pulang)</option>
-            </select>
-          </div>
-          <div id="wrapper-table-no">
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nomor Meja</label>
-            <input type="text" id="cust-order-table" placeholder="Contoh: Meja 04" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Metode Pembayaran</label>
-          <select id="cust-order-payment" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <option value="QRIS">QRIS All Payment (Gopay / OVO / Dana / BCA)</option>
-            <option value="Tunai">Tunai Langsung di Kasir</option>
-            <option value="Transfer BCA">Transfer Bank BCA</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Tambahan (Opsional)</label>
-          <input type="text" id="cust-order-notes" placeholder="Contoh: Less ice, less sweet, dll." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2 mt-2">
-          <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp Toko
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 1. LOGIN SCREEN (Identik dengan Gambar Qash + Fitur Dark/Light & Intip Password 1-Klik) -->
+  <!-- 1. LOGIN SCREEN -->
   <div id="modal-login" class="fixed inset-0 z-50 overflow-y-auto flex flex-col justify-center items-center p-4 bg-[#f4f6fa] dark:bg-[#0b0f19] transition-colors duration-300 hidden">
-    
-    <!-- Tombol Kembali ke Menu Konsumen (Top-Left) -->
-    <div class="fixed top-5 left-5 z-50">
-      <button type="button" onclick="window.DimzzApp.hideLoginModal()" 
-              class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#131b2e] shadow-md border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 flex items-center gap-2 text-xs font-bold hover:shadow-lg transition cursor-pointer">
+    <div class="fixed top-4 left-4 z-50">
+      <button type="button" onclick="window.DimzzApp.hideLoginModal()"
+              class="px-3 py-2 rounded-xl bg-white dark:bg-[#131b2e] shadow-md border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 flex items-center gap-1.5 text-xs font-bold hover:shadow-lg transition cursor-pointer">
         <i class="fa-solid fa-arrow-left text-blue-600"></i>
-        <span>Kembali ke Menu Konsumen</span>
+        <span class="hidden sm:inline">Kembali ke Menu Konsumen</span>
+        <span class="sm:hidden">Kembali</span>
       </button>
     </div>
 
-    <!-- Tombol Pengubah Background Gelap / Terang (Top-Right) -->
-    <div class="fixed top-5 right-5 z-50">
-      <button type="button" onclick="window.DimzzApp.toggleTheme()" 
-              class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#131b2e] shadow-md border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 flex items-center gap-2 text-xs font-bold hover:shadow-lg transition cursor-pointer">
+    <div class="fixed top-4 right-4 z-50">
+      <button type="button" onclick="window.DimzzApp.toggleTheme()"
+              class="px-3 py-2 rounded-xl bg-white dark:bg-[#131b2e] shadow-md border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-200 flex items-center gap-1.5 text-xs font-bold hover:shadow-lg transition cursor-pointer">
         <i id="login-theme-icon" class="fa-solid fa-moon text-blue-600"></i>
-        <span id="login-theme-text">Mode Gelap</span>
+        <span id="login-theme-text" class="hidden sm:inline">Mode Gelap</span>
       </button>
     </div>
 
-    <!-- Container Login Utama -->
     <div class="w-full max-w-sm sm:max-w-md my-auto py-6">
-      
-      <!-- Logo Baru di Halaman Login -->
       <div class="text-center mb-6">
         <div class="w-16 h-16 rounded-2xl bg-black p-1.5 flex items-center justify-center mx-auto mb-3.5 shadow-lg border border-gray-700/80 overflow-hidden transform hover:scale-105 transition">
           <img src="assets/logo.jpg" alt="Dimzz Logo" class="w-full h-full object-contain">
@@ -1265,34 +305,37 @@
         <h2 class="text-xl font-bold text-gray-800 dark:text-white tracking-tight">Sign in to DimzzERP</h2>
       </div>
 
-      <!-- Kartu Login Putih / Gelap Bersih -->
       <div class="bg-white dark:bg-[#131b2e] rounded-2xl p-7 sm:p-9 shadow-xl shadow-gray-200/60 dark:shadow-black/60 border border-gray-100 dark:border-gray-800/80">
-        <form onsubmit="window.DimzzApp.handleLoginSubmit(event)" class="space-y-4">
-          
-          <!-- Input Email -->
+        <!-- Notifikasi Sesi Berakhir Otomatis (20 menit tidak aktif) -->
+        <div id="login-session-expired-banner" class="hidden mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-800 dark:text-amber-200 text-xs leading-relaxed flex items-start gap-2.5">
+          <i class="fa-solid fa-clock-rotate-left text-amber-500 mt-0.5 shrink-0"></i>
           <div>
-            <input type="text" id="login-email" required placeholder="hello@example.com" 
+            <div class="font-extrabold">Sesi Login Berakhir (20 Menit)</div>
+            <div class="text-[11px] opacity-90">Anda otomatis keluar karena tidak ada aktivitas selama 20 menit. Silakan login kembali.</div>
+          </div>
+        </div>
+
+        <form onsubmit="window.DimzzApp.handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <input type="text" id="login-email" required placeholder="hello@example.com"
                    class="w-full bg-transparent text-sm px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition">
           </div>
 
-          <!-- Input Password dengan Fitur Lihat Password Sekejap (1-Klik) -->
           <div>
             <div class="relative">
-              <input type="password" id="login-password" required placeholder="Password" 
+              <input type="password" id="login-password" required placeholder="Password"
                      class="w-full bg-transparent text-sm pl-4 pr-11 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition">
-              <button type="button" onclick="window.DimzzApp.peekPassword()" 
-                      title="Klik untuk intip password sekejap (2.5 detik)" 
+              <button type="button" onclick="window.DimzzApp.peekPassword()"
+                      title="Klik untuk intip password sekejap (2.5 detik)"
                       class="absolute right-3 top-3 text-gray-400 hover:text-blue-600 transition p-1">
                 <i id="btn-peek-password-icon" class="fa-regular fa-eye-slash text-sm"></i>
               </button>
             </div>
-            <!-- Indikator Intip Password -->
             <div id="peek-toast" class="opacity-0 pointer-events-none transition-opacity duration-200 text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-1 flex items-center gap-1">
               <i class="fa-solid fa-eye text-[10px]"></i> Password ditampilkan sekejap (2.5 detik)...
             </div>
           </div>
 
-          <!-- Remember me Switch & Forgot Password -->
           <div class="flex items-center justify-between text-xs pt-0.5">
             <label class="flex items-center gap-2.5 cursor-pointer select-none">
               <div class="relative">
@@ -1301,21 +344,18 @@
               </div>
               <span class="text-xs text-gray-600 dark:text-gray-400 font-medium">Remember me</span>
             </label>
-            <a href="javascript:void(0)" onclick="alert('Untuk bantuan password akun Owner/Karyawan, silakan buka database pengguna atau hubungi Administrator.')" 
+            <a href="javascript:void(0)" onclick="alert('Untuk bantuan password akun Owner/Karyawan, silakan buka database pengguna atau hubungi Administrator.')"
                class="text-blue-600 dark:text-blue-400 hover:underline font-medium text-xs">Forgot Password?</a>
           </div>
 
-          <!-- Tombol Sign in Solid Blue -->
           <button type="submit" class="w-full py-3 bg-[#4869ee] hover:bg-[#3b5bd8] text-white font-semibold text-sm rounded-xl transition shadow-md shadow-blue-500/20 active:scale-[0.99] mt-2">
             Sign in
           </button>
 
-          <!-- Tautan Sign up -->
           <div class="text-center text-xs text-gray-500 dark:text-gray-400 pt-1">
             Don't have an account? <a href="javascript:void(0)" onclick="alert('Silakan login sebagai Owner untuk mendaftarkan akun Karyawan/Kasir baru.')" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Sign up</a>
           </div>
 
-          <!-- Akun Demo Cepat (1-Klik) -->
           <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-center gap-2">
             <span class="text-[11px] text-gray-400">Pintas Demo:</span>
             <button type="button" onclick="window.DimzzApp.fillDemoLogin('owner')" class="px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-bold hover:bg-blue-100 transition">
@@ -1328,550 +368,183 @@
         </form>
       </div>
 
-      <!-- Footer Bawah Kartu (Persis seperti di gambar) -->
       <div class="mt-7 text-center space-y-1.5 text-xs text-gray-500 dark:text-gray-400">
         <a href="javascript:void(0)" onclick="alert('Sistem DimzzERP dilengkapi keamanan multi-role session.')" class="hover:underline block">Have an issue with 2-factor authentication?</a>
         <a href="javascript:void(0)" onclick="alert('DimzzERP mematuhi standar perlindungan data bisnis Anda.')" class="hover:underline block text-gray-400">Privacy Policy</a>
       </div>
-
     </div>
   </div>
 
-  <!-- 2. INVOICE PREVIEW & PRINT/PDF MODAL -->
-  <div id="modal-invoice-preview" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[92vh] flex flex-col">
-      <!-- Modal Top Controls -->
-      <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-gray-800 shrink-0">
-        <h3 class="font-extrabold text-lg text-gray-900 dark:text-white flex items-center gap-2">
-          <i class="fa-solid fa-receipt text-blue-600"></i> Cetak Faktur Penjualan (Invoice)
-        </h3>
-        <div class="flex items-center gap-2">
-          <button onclick="window.InvoicePrinter.downloadPDF()" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-            <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+  <!-- 2. INVOICE & STRUK PREVIEW / PRINT / PDF MODAL -->
+  <div id="modal-invoice-preview" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[92vh] flex flex-col">
+      <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-200 dark:border-gray-800 shrink-0">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="font-extrabold text-base sm:text-lg text-gray-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-blue-600"></i> Cetak Struk / Faktur
+          </h3>
+          <!-- Switcher Format: Struk Pendek (58mm / 80mm) vs Faktur A4 -->
+          <div class="inline-flex items-center bg-gray-100 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700 text-[11px] font-bold">
+            <button type="button" data-inv-mode="struk58" onclick="window.InvoicePrinter.setMode('struk58')" class="inv-mode-btn px-2.5 py-1 rounded-lg transition">
+              Struk 58mm
+            </button>
+            <button type="button" data-inv-mode="struk80" onclick="window.InvoicePrinter.setMode('struk80')" class="inv-mode-btn px-2.5 py-1 rounded-lg transition">
+              Struk 80mm
+            </button>
+            <button type="button" data-inv-mode="invoice" onclick="window.InvoicePrinter.setMode('invoice')" class="inv-mode-btn px-2.5 py-1 rounded-lg transition">
+              Faktur A4
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="window.InvoicePrinter.printReceipt()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="Print Struk Ringkas & Pendek">
+            <i class="fa-solid fa-receipt"></i> Print Struk
           </button>
-          <button onclick="window.InvoicePrinter.printInvoice()" class="px-3.5 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-print"></i> Cetak / Print
+          <button type="button" onclick="window.InvoicePrinter.printInvoice()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Cetak sesuai tampilan aktif">
+            <i class="fa-solid fa-print"></i> Cetak
           </button>
-          <button onclick="window.InvoicePrinter.sendWhatsApp()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-            <i class="fa-brands fa-whatsapp"></i> Kirim WhatsApp
+          <button type="button" onclick="window.InvoicePrinter.downloadPDF()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-file-pdf"></i> PDF
           </button>
-          <button onclick="window.InvoicePrinter.closeInvoiceModal()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition">
+          <button type="button" onclick="window.InvoicePrinter.sendWhatsApp()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-brands fa-whatsapp"></i> WA
+          </button>
+          <button type="button" onclick="window.InvoicePrinter.closeInvoiceModal()" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center transition">
             ✕
           </button>
         </div>
       </div>
 
-      <!-- Render Area -->
-      <div id="invoice-render-area" class="overflow-y-auto flex-1 py-4">
-        <!-- Rendered invoice will appear here -->
+      <div id="invoice-render-area" class="overflow-y-auto flex-1 py-4 bg-gray-50/60 dark:bg-gray-900/30 rounded-xl mt-3 px-2">
+        <!-- Rendered struk / invoice will appear here -->
       </div>
     </div>
   </div>
 
-  <!-- 3. POS CHECKOUT MODAL -->
-  <div id="modal-pos-checkout" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
+  <!-- 3. USER PROFILE MODAL (Dari Dropdown Profile) -->
+  <div id="modal-user-profile" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
       <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 class="font-bold text-gray-900 dark:text-white text-base">Konfirmasi Pembayaran Kasir</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-pos-checkout')" class="text-gray-400 hover:text-gray-600">✕</button>
+        <h3 class="font-extrabold text-gray-900 dark:text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-user-circle text-blue-600"></i> Profil Akun Saya
+        </h3>
+        <button type="button" onclick="window.DimzzApp.closeModal('modal-user-profile')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">✕</button>
       </div>
 
-      <div class="space-y-4">
-        <div class="p-4 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-center">
-          <div class="text-xs uppercase font-extrabold text-blue-800 dark:text-blue-300">Total Yang Harus Dibayar</div>
-          <div id="checkout-modal-total" class="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-1">Rp 0</div>
+      <!-- Avatar & Role Summary -->
+      <div class="flex items-center gap-4 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl mb-4 border border-gray-100 dark:border-gray-800">
+        <img id="profile-modal-avatar-preview" src="" alt="Avatar" class="w-14 h-14 rounded-full object-cover ring-2 ring-blue-500/40 shrink-0">
+        <div class="min-w-0">
+          <div id="profile-modal-name-display" class="text-sm font-extrabold text-gray-900 dark:text-white truncate">-</div>
+          <div id="profile-modal-id-display" class="text-[11px] font-mono text-gray-400">ID: -</div>
+          <span id="profile-modal-role-badge" class="badge badge-purple text-[10px] mt-1">Owner</span>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Metode Pembayaran</label>
-          <select id="checkout-payment-method" onchange="window.DimzzApp.updatePOSChange()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-            <option value="Tunai">Tunai (Cash)</option>
-            <option value="Transfer BCA">Transfer Bank BCA</option>
-            <option value="Transfer Mandiri">Transfer Bank Mandiri</option>
-            <option value="QRIS">QRIS All Payment</option>
-            <option value="Tempo">Tempo / Piutang (Bayar Nanti)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Uang Diterima (Rp)</label>
-          <input type="number" id="checkout-cash-amount" oninput="window.DimzzApp.updatePOSChange()" class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-          <span class="text-xs font-bold text-gray-500">Kembalian:</span>
-          <span id="checkout-change-amount" class="text-base font-bold font-mono text-emerald-600">Rp 0</span>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Transaksi (Opsional)</label>
-          <input type="text" id="checkout-notes" placeholder="Contoh: Meja 4 / Take away" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <button onclick="window.DimzzApp.submitPOSPayment()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
-          <i class="fa-solid fa-check"></i> Selesaikan Transaksi & Buat Faktur
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. ADD/EDIT PRODUCT MODAL -->
-  <div id="modal-product" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 id="product-modal-title" class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Barang Baru</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-product')" class="text-gray-400 hover:text-gray-600">✕</button>
       </div>
 
-      <form id="form-product" onsubmit="event.preventDefault(); window.DimzzApp.saveProductFromForm();" class="space-y-3.5">
-        <input type="hidden" id="prod-is-edit" value="false">
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kode / SKU</label>
-            <input type="text" id="prod-sku" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono font-bold">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kategori (Sesuai Sheets)</label>
-            <input type="text" id="prod-category" list="category-datalist" required placeholder="Pilih / ketik kategori..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <datalist id="category-datalist">
-              <option value="Bahan Baku">
-              <option value="Kemasan">
-              <option value="Sirup & Perisa">
-              <option value="Kopi & Beans">
-              <option value="Kopi & Minuman">
-              <option value="Minuman Olahan">
-              <option value="Makanan & Pastry">
-              <option value="Lainnya">
-            </datalist>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Barang</label>
-          <input type="text" id="prod-name" required placeholder="Contoh: Kopi Robusta 250g" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Satuan</label>
-            <input type="text" id="prod-unit" list="unit-datalist" placeholder="Pcs, Cup, Kotak..." required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <datalist id="unit-datalist">
-              <option value="Pcs">
-              <option value="Cup">
-              <option value="Kotak">
-              <option value="Botol">
-              <option value="Kg">
-              <option value="Slop">
-              <option value="Pak">
-              <option value="Gram">
-              <option value="Porsi">
-            </datalist>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Stok Awal</label>
-            <input type="number" id="prod-stock" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Min. Stok</label>
-            <input type="number" id="prod-min-stock" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Beli</label>
-            <input type="number" id="prod-buy-price" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">HPP (Modal)</label>
-            <input type="number" id="prod-hpp" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Jual</label>
-            <input type="number" id="prod-sell-price" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono font-bold text-blue-600">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Barcode / EAN (Opsional)</label>
-          <input type="text" id="prod-barcode" placeholder="Scan barcode barang jika ada" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <!-- Upload Foto Produk (Opsional - Otomatis Jadi Link lh3 & Tersimpan ke Google Sheets) -->
-        <div>
-          <div class="flex justify-between items-center mb-1.5">
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider">
-              Foto Produk <span class="text-blue-500 font-bold normal-case text-[11px]">(Opsional - Otomatis Link lh3)</span>
-            </label>
-            <span id="prod-upload-status-badge" class="text-[10px] text-gray-400 font-medium">Bisa dikosongkan</span>
-          </div>
-
-          <!-- Hidden storage inputs -->
-          <input type="hidden" id="prod-image-url">
-          <input type="hidden" id="prod-image-base64">
-          <input type="file" id="prod-image-file" accept="image/*" class="hidden" onchange="window.DimzzApp.handleProductImageUpload(this)">
-
-          <!-- Upload Dropzone / Preview Box -->
-          <div id="prod-image-dropzone" onclick="document.getElementById('prod-image-file').click()" 
-               class="border-2 border-dashed border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl p-3.5 text-center cursor-pointer transition bg-gray-50/50 dark:bg-gray-800/40 group">
-            
-            <!-- Empty state (default) -->
-            <div id="prod-image-empty-view" class="flex flex-col items-center justify-center py-2 space-y-1.5">
-              <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition shadow-sm">
-                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
-              </div>
-              <div class="text-xs font-bold text-gray-700 dark:text-gray-200">
-                Pilih atau Tarik Foto Produk ke Sini
-              </div>
-              <p class="text-[11px] text-gray-400">
-                Format: JPG, PNG, WEBP &bull; Otomatis link <strong class="text-blue-500">lh3</strong> &amp; simpan ke Google Sheets
-              </p>
-            </div>
-
-            <!-- Preview state (when photo uploaded or exists) -->
-            <div id="prod-image-preview-view" class="hidden items-center gap-3 text-left">
-              <div class="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-blue-500 shadow-sm shrink-0 bg-white">
-                <img id="prod-image-preview-img" src="" alt="Preview" class="w-full h-full object-cover">
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                  <i class="fa-solid fa-circle-check"></i> Foto Siap (Format Link Google lh3)
-                </div>
-                <div id="prod-image-preview-url" class="text-[10px] font-mono text-gray-500 truncate mt-0.5">
-                  https://lh3.googleusercontent.com/...
-                </div>
-                <div class="mt-1 flex items-center gap-2">
-                  <button type="button" onclick="event.stopPropagation(); document.getElementById('prod-image-file').click();" class="text-[11px] font-bold text-blue-600 hover:underline">
-                    Ganti Foto
-                  </button>
-                  <span class="text-gray-300">|</span>
-                  <button type="button" onclick="event.stopPropagation(); window.DimzzApp.clearProductImageUpload();" class="text-[11px] font-bold text-rose-500 hover:underline">
-                    Hapus (Tanpa Foto)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Warna Kartu Menu</label>
-            <select id="prod-card-color" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-              <option value="crypto-card-1">1. Orange (Bitcoin style)</option>
-              <option value="crypto-card-2">2. Charcoal (Ethereum style)</option>
-              <option value="crypto-card-3">3. Emerald Green (Tether style)</option>
-              <option value="crypto-card-4">4. Ocean Blue (Ripple style)</option>
-              <option value="crypto-card-5">5. Slate Grey (Litecoin style)</option>
-              <option value="crypto-card-6">6. Cyan Aqua (Cardano style)</option>
-              <option value="crypto-card-7">7. Deep Black (EOS style)</option>
-              <option value="crypto-card-8">8. Tangerine (Monero style)</option>
-              <option value="crypto-card-9">9. Lime Green (Tezos style)</option>
-              <option value="crypto-card-10">10. Mint Green (NEM style)</option>
-              <option value="crypto-card-11">11. Apple Green (NEO style)</option>
-              <option value="crypto-card-12">12. Cobalt Blue (Dash style)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Badge Tag</label>
-            <input type="text" id="prod-tag" placeholder="Bestseller, Favorit..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
-            Deskripsi Produk / Catatan (Sesuai Kolom 'desc' di Google Sheets)
-          </label>
-          <textarea id="prod-desc" rows="2" placeholder="Catatan rasa, deskripsi menu untuk landing page &amp; Google Sheets..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-4">
-          Simpan Produk
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 5. STOK OPNAME MODAL -->
-  <div id="modal-stock-opname" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Stok Opname & Koreksi</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-stock-opname')" class="text-gray-400 hover:text-gray-600">✕</button>
-      </div>
-
-      <input type="hidden" id="opname-sku">
-
-      <div class="space-y-4">
-        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-          <div class="text-xs text-gray-400">Produk Dipilih:</div>
-          <div id="opname-name" class="font-bold text-gray-900 dark:text-white text-sm">Nama Barang</div>
-          <div class="text-xs text-gray-500 mt-1">Stok di Sistem: <span id="opname-system-stock" class="font-bold text-gray-800 dark:text-gray-200 font-mono">0</span></div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Jumlah Fisik Dihitung Nyata (Real)</label>
-          <input type="number" id="opname-physical-count" min="0" class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl space-y-1 text-xs">
-          <div class="flex justify-between">
-            <span class="text-gray-500">Selisih Stok:</span>
-            <span id="opname-diff-display" class="font-mono font-bold">0</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-gray-500">Nilai Selisih (Rupiah):</span>
-            <span id="opname-diff-value" class="font-mono font-bold">Rp 0</span>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alasan Penyesuaian</label>
-          <select id="opname-reason" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <option value="Koreksi Stok Fisik Rutin">Koreksi Stok Fisik Rutin</option>
-            <option value="Barang Rusak / Kadaluarsa">Barang Rusak / Kadaluarsa (Expense)</option>
-            <option value="Barang Hilang / Selisih Hitung">Barang Hilang / Selisih Hitung (Expense)</option>
-            <option value="Koreksi Salah Input Data">Koreksi Salah Input Data</option>
-            <option value="Bonus Supplier / Kelebihan">Bonus Supplier / Kelebihan</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Tambahan</label>
-          <input type="text" id="opname-notes" placeholder="Keterangan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <button onclick="window.DimzzApp.submitStockOpnameFromForm()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md">
-          Simpan & Terapkan Penyesuaian
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. ADD PURCHASE MODAL -->
-  <div id="modal-purchase" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Catat Pembelian Supplier</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-purchase')" class="text-gray-400 hover:text-gray-600">✕</button>
-      </div>
-
-      <form id="form-purchase" onsubmit="event.preventDefault(); window.DimzzApp.submitPurchaseFromForm();" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No PO</label>
-            <input type="text" id="po-id" readonly class="w-full bg-gray-100 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tanggal</label>
-            <input type="date" id="po-date" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Supplier</label>
-          <input type="text" id="po-supplier" required placeholder="PT Sumber Kopi, CV Indo Kemasan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pilih Barang Masuk</label>
-          <select id="po-item-sku" onchange="window.DimzzApp.updatePOItemPrice()" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <!-- Populated dynamically -->
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Jumlah Masuk (Qty)</label>
-            <input type="number" id="po-item-qty" value="10" min="1" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-bold">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Beli Satuan (Rp)</label>
-            <input type="number" id="po-item-price" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Status Pembayaran</label>
-          <select id="po-payment-status" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <option value="Lunas">Lunas (Potong Kas/Bank)</option>
-            <option value="Tempo">Tempo (Catat sebagai Hutang Usaha)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan</label>
-          <input type="text" id="po-notes" placeholder="Restock rutin..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
-          Simpan Pembelian & Perbarui HPP
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 7. ADD EXPENSE MODAL (Beban Operasional) -->
-  <div id="modal-expense" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Beban Operasional</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-expense')" class="text-gray-400 hover:text-gray-600">✕</button>
-      </div>
-
-      <form id="form-expense" onsubmit="event.preventDefault(); window.DimzzApp.submitExpenseFromForm();" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tanggal</label>
-          <input type="date" id="exp-date" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kategori Beban</label>
-          <select id="exp-category" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-            <option value="Gaji Karyawan">Beban Gaji Karyawan</option>
-            <option value="Listrik & Air">Beban Listrik, Air & Internet</option>
-            <option value="Sewa Tempat">Beban Sewa Tempat Usaha</option>
-            <option value="Operasional Toko">Beban Operasional & Kebersihan</option>
-            <option value="Pemasaran & Promo">Beban Pemasaran / Iklan</option>
-            <option value="Lainnya">Beban Operasional Lainnya</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Deskripsi / Keterangan</label>
-          <input type="text" id="exp-desc" placeholder="Contoh: Beli token listrik toko PLN" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nominal Beban (Rp)</label>
-          <input type="number" id="exp-amount" min="1000" placeholder="250000" required class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
-          Catat Beban ke Laba Rugi
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 8. ADD/EDIT CUSTOMER MODAL (CRM) -->
-  <div id="modal-customer" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 id="customer-modal-title" class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Pelanggan Baru</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-customer')" class="text-gray-400 hover:text-gray-600">✕</button>
-      </div>
-
-      <form id="form-customer" onsubmit="event.preventDefault(); window.DimzzApp.saveCustomerFromForm();" class="space-y-3.5">
-        <input type="hidden" id="cust-is-edit" value="false">
-        <input type="hidden" id="cust-id">
-
+      <form onsubmit="event.preventDefault(); window.DimzzApp.saveOwnProfileFromForm();" class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Lengkap</label>
-          <input type="text" id="cust-name" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          <input type="text" id="profile-input-name" required
+                 class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500">
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email Login</label>
+            <input type="email" id="profile-input-email" required
+                   class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500">
+          </div>
           <div>
             <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No WhatsApp / HP</label>
-            <input type="text" id="cust-phone" placeholder="081234567890" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tier Loyalitas</label>
-            <select id="cust-tier" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-              <option value="Regular">Regular</option>
-              <option value="Silver">Silver</option>
-              <option value="Gold">Gold</option>
-              <option value="VIP">VIP</option>
-            </select>
+            <input type="text" id="profile-input-phone" placeholder="0812..."
+                   class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 font-mono">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email (Opsional)</label>
-          <input type="email" id="cust-email" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">URL Foto Profil (Opsional)</label>
+          <input type="url" id="profile-input-avatar" placeholder="https://..."
+                 oninput="const img=document.getElementById('profile-modal-avatar-preview'); if(img && this.value) img.src=this.value;"
+                 class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500 font-mono">
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alamat</label>
-          <input type="text" id="cust-address" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Password Baru (Opsional)</label>
+          <input type="password" id="profile-input-password" placeholder="Kosongkan jika tidak ingin mengganti password"
+                 class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500">
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Khusus</label>
-          <input type="text" id="cust-notes" placeholder="Preferensi atau info langganan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        <div class="flex items-center gap-2 pt-2">
+          <button type="submit" id="btn-save-own-profile" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition shadow-md">
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan Profil
+          </button>
+          <button type="button" onclick="window.DimzzApp.closeModal('modal-user-profile')" class="px-4 py-2.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 font-bold text-xs rounded-xl transition">
+            Tutup
+          </button>
         </div>
-
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
-          Simpan Pelanggan
-        </button>
       </form>
     </div>
   </div>
 
-  <!-- 9. ADD USER MODAL -->
-  <div id="modal-user" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800">
-      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
-        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Akun Karyawan Baru</h3>
-        <button onclick="window.DimzzApp.closeModal('modal-user')" class="text-gray-400 hover:text-gray-600">✕</button>
+  <!-- 4. POPUP KONFIRMASI LOGOUT (Pengganti confirm() browser bawaan) -->
+  <div id="modal-logout-confirm" onclick="if(event.target === this) window.DimzzApp.closeModal('modal-logout-confirm')"
+       class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/60 text-rose-500 flex items-center justify-center mx-auto text-2xl shadow-sm">
+        <i class="fa-solid fa-right-from-bracket"></i>
       </div>
-
-      <form id="form-user" onsubmit="event.preventDefault(); window.DimzzApp.submitUserFromForm();" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">ID Pengguna</label>
-          <input type="text" id="user-new-id" readonly class="w-full bg-gray-100 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono font-bold">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Lengkap</label>
-          <input type="text" id="user-new-name" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email / Username</label>
-          <input type="email" id="user-new-email" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Password</label>
-            <input type="password" id="user-new-password" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Role Akses</label>
-            <select id="user-new-role" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
-              <option value="karyawan">Karyawan / Kasir</option>
-              <option value="owner">Owner (Hak Penuh)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No WhatsApp</label>
-          <input type="text" id="user-new-phone" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
-          Buat Akun Karyawan
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">Konfirmasi Keluar</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          Apakah Anda yakin ingin keluar dari akun <strong id="logout-confirm-username" class="text-gray-800 dark:text-gray-200">Anda</strong> di DimzzERP?
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 pt-2">
+        <button type="button" onclick="window.DimzzApp.closeModal('modal-logout-confirm')"
+                class="flex-1 py-2.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold text-xs rounded-xl transition cursor-pointer">
+          Batal
         </button>
-      </form>
+        <button type="button" onclick="window.DimzzApp.confirmLogout()"
+                class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl transition shadow-md shadow-rose-500/20 flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-power-off text-[11px]"></i> Ya, Keluar
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- DimzzERP Core Scripts -->
-  <script src="js/db.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/products.js"></script>
-  <script src="js/purchases.js"></script>
-  <script src="js/sales.js"></script>
-  <script src="js/invoice-printer.js"></script>
-  <script src="js/reports.js"></script>
-  <script src="js/crm.js"></script>
-  <script src="js/sheets-sync.js"></script>
-  <script src="js/app.js"></script>
+  <!-- 5. GLOBAL POPUP NOTIFIKASI (Pengganti alert() browser bawaan di seluruh aplikasi) -->
+  <div id="modal-app-alert" onclick="if(event.target === this) window.DimzzPopup.close()"
+       class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-[70]">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 dark:border-gray-800 text-center space-y-4">
+      <div id="app-alert-icon-wrap" class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-2xl shadow-sm">
+        <i id="app-alert-icon" class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="app-alert-title" class="text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">Berhasil</h3>
+        <p id="app-alert-message" class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line break-words">
+          Notifikasi sistem
+        </p>
+      </div>
+      <div id="app-alert-actions" class="flex items-center gap-2.5 pt-2">
+        <button type="button" id="app-alert-btn-secondary" onclick="window.DimzzPopup.close()"
+                class="hidden flex-1 py-2.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold text-xs rounded-xl transition cursor-pointer">
+          Tutup
+        </button>
+        <button type="button" id="app-alert-btn-primary" onclick="window.DimzzPopup.confirm()"
+                class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DimzzERP Core Scripts (Ringan — Modul menu dimuat otomatis saat dibutuhkan) -->
+  <script src="core/utils.js?v=20261207"></script>
+  <script src="core/db.js?v=20261207"></script>
+  <script src="core/auth.js?v=20261207"></script>
+  <script src="core/sheets-sync.js?v=20261207"></script>
+  <script src="core/invoice-printer.js?v=20261207"></script>
+  <script src="core/router.js?v=20261207"></script>
 
 </body>
 </html>

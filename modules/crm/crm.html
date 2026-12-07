@@ -1,0 +1,87 @@
+      <section id="view-crm" class="view-container hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Manajemen Hubungan Pelanggan (CRM)</h2>
+            <p class="text-xs text-gray-400">Database pelanggan, riwayat belanja (LTV), tier loyalty, status piutang, dan penagihan cepat via WhatsApp.</p>
+          </div>
+          <button onclick="window.DimzzApp.openCustomerModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> Tambah Pelanggan
+          </button>
+        </div>
+
+        <div class="dimzz-card p-6">
+          <div class="overflow-x-auto">
+            <table class="w-full dimzz-table text-left">
+              <thead>
+                <tr>
+                  <th>ID Customer</th>
+                  <th>Nama Pelanggan</th>
+                  <th>WhatsApp / HP</th>
+                  <th>Tier Loyalitas</th>
+                  <th class="text-right">Total Belanja (LTV)</th>
+                  <th class="text-right">Sisa Piutang</th>
+                  <th class="text-center">Aksi & WA</th>
+                </tr>
+              </thead>
+              <tbody id="crm-table-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+  <!-- 8. ADD/EDIT CUSTOMER MODAL (CRM) -->
+  <div id="modal-customer" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 id="customer-modal-title" class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Pelanggan Baru</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-customer')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <form id="form-customer" onsubmit="event.preventDefault(); window.DimzzApp.saveCustomerFromForm();" class="space-y-3.5">
+        <input type="hidden" id="cust-is-edit" value="false">
+        <input type="hidden" id="cust-id">
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Lengkap</label>
+          <input type="text" id="cust-name" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">No WhatsApp / HP</label>
+            <input type="text" id="cust-phone" placeholder="081234567890" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tier Loyalitas</label>
+            <select id="cust-tier" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+              <option value="Regular">Regular</option>
+              <option value="Silver">Silver</option>
+              <option value="Gold">Gold</option>
+              <option value="VIP">VIP</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email (Opsional)</label>
+          <input type="email" id="cust-email" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alamat</label>
+          <input type="text" id="cust-address" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Khusus</label>
+          <input type="text" id="cust-notes" placeholder="Preferensi atau info langganan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-2">
+          Simpan Pelanggan
+        </button>
+      </form>
+    </div>
+  </div>

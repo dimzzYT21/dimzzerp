@@ -304,228 +304,154 @@ body {
   transition: opacity 0.2s ease-in-out;
 }
 
-/* Print Invoice Styling */
+/* Print-only helper (hidden on screen, visible on print) */
+.print-only {
+  display: none;
+}
+
+/* Print Styling (Invoice & Laporan Keuangan) */
 @media print {
-  body * {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .dimzz-sidebar,
+  header,
+  .mobile-bottom-nav,
+  .consumer-cart-pill,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Mode 1: Cetak Faktur / Invoice & Struk Thermal */
+  body.printing-invoice * {
     visibility: hidden;
   }
-  #printable-invoice, #printable-invoice * {
+  body.printing-invoice #printable-invoice,
+  body.printing-invoice #printable-invoice * {
     visibility: visible;
   }
-  #printable-invoice {
+  body.printing-invoice #printable-invoice {
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
     margin: 0;
-    padding: 20px;
+    padding: 16px;
     background: #ffffff !important;
     color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
   }
-  .no-print {
+
+  /* Struk Ringkas & Pendek (Thermal 58mm) */
+  body.printing-receipt-58 #printable-invoice {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    padding: 2mm 2.5mm !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Struk Ringkas & Pendek (Thermal 80mm) */
+  body.printing-receipt-80 #printable-invoice {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    padding: 3mm 3.5mm !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Mode 2: Cetak Laporan Keuangan (atau fallback Ctrl+P di halaman Laporan) */
+  body.printing-report #app-modals-container,
+  body.printing-report #modal-login,
+  body.printing-report #modal-invoice-preview,
+  body.printing-report #modal-user-profile {
     display: none !important;
   }
-}
 
-/* Mobile Bottom Navigation */
-@media (max-width: 768px) {
-  .dimzz-sidebar {
-    display: none;
+  body.printing-report .flex-1,
+  body.printing-report #app-views-container,
+  body:not(.printing-invoice) .flex-1,
+  body:not(.printing-invoice) #app-views-container {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
   }
-  .mobile-bottom-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 64px;
-    background-color: var(--sidebar-bg);
-    z-index: 50;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 12px;
+
+  #printable-report {
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
-  .main-content-wrapper {
-    padding-bottom: 80px !important;
+
+  #printable-report .dimzz-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 14px;
+  }
+
+  #printable-report h2,
+  #printable-report h3,
+  #printable-report h4,
+  #printable-report span,
+  #printable-report div,
+  #printable-report p {
+    color: inherit;
+  }
+
+  /* Paksa warna teks terbaca tajam meski user mencetak dari Dark Mode */
+  .dark #printable-report,
+  .dark #printable-report .dimzz-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  .dark #printable-report .text-white,
+  .dark #printable-report .dark\:text-white,
+  .dark #printable-report .dark\:text-gray-200,
+  .dark #printable-report .dark\:text-gray-300 {
+    color: #0f172a !important;
+  }
+  .dark #printable-report .text-gray-400,
+  .dark #printable-report .dark\:text-gray-400 {
+    color: #475569 !important;
+  }
+  .dark #printable-report .bg-gray-50,
+  .dark #printable-report .dark\:bg-gray-800\/80,
+  .dark #printable-report .dark\:bg-gray-800 {
+    background: #f8fafc !important;
+  }
+  .dark #printable-report .bg-blue-50,
+  .dark #printable-report .dark\:bg-blue-950\/40 {
+    background: #eff6ff !important;
+  }
+  .dark #printable-report .bg-emerald-50,
+  .dark #printable-report .dark\:bg-emerald-950\/40 {
+    background: #ecfdf5 !important;
   }
 }
-
-@media (min-width: 769px) {
-  .mobile-bottom-nav {
-    display: none;
-  }
-}
-
-/* ========================================================================== */
-/* CONSUMER LANDING PAGE & 12-CRYPTO CARD STYLES (Identik Screenshot Qash/Qkit) */
-/* ========================================================================== */
-
-.crypto-card-base {
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-  min-height: 180px;
-  padding: 22px 24px;
-  color: #ffffff;
-  display: flex;
-  flex-col: column;
-  justify-content: space-between;
-  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
-  cursor: pointer;
-  user-select: none;
-}
-
-.crypto-card-base:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.22);
-}
-
-/* 12 Gradients matching image media_1793694295716_e5e7d29e.png */
-.crypto-card-1 {
-  background: linear-gradient(135deg, #f7931a 0%, #e67e22 100%);
-  box-shadow: 0 12px 28px -6px rgba(247, 147, 26, 0.38);
-}
-.crypto-card-2 {
-  background: linear-gradient(135deg, #24292e 0%, #16181b 100%);
-  box-shadow: 0 12px 28px -6px rgba(22, 24, 27, 0.45);
-}
-.crypto-card-3 {
-  background: linear-gradient(135deg, #1fa97c 0%, #11815b 100%);
-  box-shadow: 0 12px 28px -6px rgba(31, 169, 124, 0.38);
-}
-.crypto-card-4 {
-  background: linear-gradient(135deg, #2b74d9 0%, #1752a7 100%);
-  box-shadow: 0 12px 28px -6px rgba(43, 116, 217, 0.38);
-}
-.crypto-card-5 {
-  background: linear-gradient(135deg, #7c8899 0%, #525c6a 100%);
-  box-shadow: 0 12px 28px -6px rgba(124, 136, 153, 0.35);
-}
-.crypto-card-6 {
-  background: linear-gradient(135deg, #00a4a6 0%, #007780 100%);
-  box-shadow: 0 12px 28px -6px rgba(0, 164, 166, 0.38);
-}
-.crypto-card-7 {
-  background: linear-gradient(135deg, #1c1d22 0%, #0d0e10 100%);
-  box-shadow: 0 12px 28px -6px rgba(13, 14, 16, 0.45);
-}
-.crypto-card-8 {
-  background: linear-gradient(135deg, #ff6600 0%, #d84e00 100%);
-  box-shadow: 0 12px 28px -6px rgba(255, 102, 0, 0.38);
-}
-.crypto-card-9 {
-  background: linear-gradient(135deg, #8ecc00 0%, #6da100 100%);
-  box-shadow: 0 12px 28px -6px rgba(142, 204, 0, 0.38);
-}
-.crypto-card-10 {
-  background: linear-gradient(135deg, #1fb976 0%, #108e56 100%);
-  box-shadow: 0 12px 28px -6px rgba(31, 185, 118, 0.38);
-}
-.crypto-card-11 {
-  background: linear-gradient(135deg, #5bbf32 0%, #3a931a 100%);
-  box-shadow: 0 12px 28px -6px rgba(91, 191, 50, 0.38);
-}
-.crypto-card-12 {
-  background: linear-gradient(135deg, #008ee6 0%, #005bb0 100%);
-  box-shadow: 0 12px 28px -6px rgba(0, 142, 230, 0.38);
-}
-
-/* Mountain silhouette wave background across cards */
-.crypto-wave-silhouette {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 95px;
-  pointer-events: none;
-  opacity: 0.88;
-  z-index: 1;
-}
-
-.crypto-content-layer {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-}
-
-/* Glass button inside cards */
-.btn-card-order {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-card-order:hover {
-  background: rgba(255, 255, 255, 0.38);
-  transform: scale(1.04);
-}
-
-.btn-card-order:active {
-  transform: scale(0.96);
-}
-
-/* Floating Consumer Cart Badge */
-.consumer-cart-pill {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  color: white;
-  padding: 14px 22px;
-  border-radius: 50px;
-  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  z-index: 45;
-  transition: all 0.25s ease;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-}
-
-.consumer-cart-pill:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.55);
-}
-
-/* Category Filter Pill */
-.category-filter-btn {
-  padding: 8px 18px;
-  border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--border-color);
-  background: var(--card-bg);
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.category-filter-btn:hover {
-  color: var(--text-primary);
-  border-color: #2563eb;
-}
-
-.category-filter-btn.active {
-  background-color: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-}
-

@@ -4,6 +4,41 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
+const SHEETS_CONFIG_PATH = path.join(__dirname, 'sheets-config.json');
+
+function readSheetsConfig() {
+  try {
+    if (fs.existsSync(SHEETS_CONFIG_PATH)) {
+      const raw = fs.readFileSync(SHEETS_CONFIG_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed;
+    }
+  } catch (e) {
+    console.warn('Gagal membaca sheets-config.json:', e.message);
+  }
+  return {
+    url: '',
+    connected: false,
+    disabled_by_owner: false,
+    connected_at: null,
+    last_sync: null,
+    updated_at: null
+  };
+}
+
+function writeSheetsConfig(cfg) {
+  const clean = {
+    url: typeof cfg.url === 'string' ? cfg.url.trim() : '',
+    connected: !!cfg.connected && typeof cfg.url === 'string' && !!cfg.url.trim(),
+    disabled_by_owner: !!cfg.disabled_by_owner,
+    connected_at: cfg.connected_at || null,
+    last_sync: cfg.last_sync || null,
+    updated_at: cfg.updated_at || new Date().toISOString()
+  };
+  fs.writeFileSync(SHEETS_CONFIG_PATH, JSON.stringify(clean, null, 2), 'utf8');
+  return clean;
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
   '.css': 'text/css; charset=UTF-8',
@@ -33,6 +68,37 @@ const server = http.createServer((req, res) => {
   }
 
   let reqPath = decodeURI(req.url.split('?')[0]);
+
+  // Persistent Cross-Device Google Sheets Config API (Desktop <-> Mobile HP)
+  if (reqPath === '/api/sheets-config') {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    if (req.method === 'GET') {
+      const cfg = readSheetsConfig();
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify(cfg));
+      return;
+    }
+    if (req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 100000) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const parsed = JSON.parse(body || '{}');
+          const saved = writeSheetsConfig(parsed);
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ status: 'success', config: saved }));
+        } catch (err) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+          res.end(JSON.stringify({ status: 'error', message: 'Invalid JSON: ' + err.message }));
+        }
+      });
+      return;
+    }
+  }
+
   if (reqPath === '/' || reqPath === '') {
     reqPath = '/index.html';
   }
@@ -76,7 +142,13 @@ const server = http.createServer((req, res) => {
         res.end('500 Internal Server Error: ' + readErr.message);
         return;
       }
-      res.writeHead(200, { 'Content-Type': contentType });
+      const headers = { 'Content-Type': contentType };
+      if (ext === '.html' || ext === '.js' || ext === '.css' || ext === '.json') {
+        headers['Cache-Control'] = 'no-cache, must-revalidate';
+      } else {
+        headers['Cache-Control'] = 'public, max-age=86400';
+      }
+      res.writeHead(200, headers);
       res.end(content);
     });
   });

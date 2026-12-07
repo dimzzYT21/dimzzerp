@@ -1,0 +1,279 @@
+      <section id="view-inventory" class="view-container hidden space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Katalog Stok & Stok Opname</h2>
+            <p class="text-xs text-gray-400">Pantau stok fisik, HPP (Harga Pokok Penjualan), margin keuntungan, dan lakukan penyesuaian stok opname.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.DimzzApp.openProductModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Tambah Barang
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="flex flex-wrap items-center gap-3 bg-white dark:bg-[#131b2e] p-3 rounded-xl border border-gray-200 dark:border-gray-800">
+          <button onclick="window.ProductManager.lowStockOnly = !window.ProductManager.lowStockOnly; window.DimzzApp.renderInventory(); this.classList.toggle('bg-red-500'); this.classList.toggle('text-white');" class="px-3 py-1.5 rounded-lg border border-red-300 text-red-600 text-xs font-bold hover:bg-red-50 transition">
+            <i class="fa-solid fa-filter"></i> Hanya Stok Menipis
+          </button>
+          <span class="text-xs text-gray-400">|</span>
+          <span class="text-xs text-gray-500">Kalkulasi HPP otomatis diperbarui saat ada pembelian baru.</span>
+        </div>
+
+        <div class="dimzz-card p-6">
+          <div class="overflow-x-auto">
+            <table class="w-full dimzz-table text-left">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Nama Barang</th>
+                  <th>Kategori</th>
+                  <th class="text-center">Sisa Stok</th>
+                  <th class="text-right">HPP (Modal)</th>
+                  <th class="text-right">Harga Jual</th>
+                  <th class="text-center">Margin %</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+  <!-- 4. ADD/EDIT PRODUCT MODAL -->
+  <div id="modal-product" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 id="product-modal-title" class="font-extrabold text-gray-900 dark:text-white text-base">Tambah Barang Baru</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-product')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <form id="form-product" onsubmit="event.preventDefault(); window.DimzzApp.saveProductFromForm();" class="space-y-3.5">
+        <input type="hidden" id="prod-is-edit" value="false">
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kode / SKU</label>
+            <input type="text" id="prod-sku" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Kategori (Sesuai Sheets)</label>
+            <input type="text" id="prod-category" list="category-datalist" required placeholder="Pilih / ketik kategori..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <datalist id="category-datalist">
+              <option value="Bahan Baku">
+              <option value="Kemasan">
+              <option value="Sirup & Perisa">
+              <option value="Kopi & Beans">
+              <option value="Kopi & Minuman">
+              <option value="Minuman Olahan">
+              <option value="Makanan & Pastry">
+              <option value="Lainnya">
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Barang</label>
+          <input type="text" id="prod-name" required placeholder="Contoh: Kopi Robusta 250g" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Satuan</label>
+            <input type="text" id="prod-unit" list="unit-datalist" placeholder="Pcs, Cup, Kotak..." required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <datalist id="unit-datalist">
+              <option value="Pcs">
+              <option value="Cup">
+              <option value="Kotak">
+              <option value="Botol">
+              <option value="Kg">
+              <option value="Slop">
+              <option value="Pak">
+              <option value="Gram">
+              <option value="Porsi">
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Stok Awal</label>
+            <input type="number" id="prod-stock" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Min. Stok</label>
+            <input type="number" id="prod-min-stock" min="0" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Beli</label>
+            <input type="number" id="prod-buy-price" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">HPP (Modal)</label>
+            <input type="number" id="prod-hpp" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Harga Jual</label>
+            <input type="number" id="prod-sell-price" required class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 font-mono font-bold text-blue-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Barcode / EAN (Opsional)</label>
+          <input type="text" id="prod-barcode" placeholder="Scan barcode barang jika ada" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <!-- Upload Foto Produk (Opsional - Otomatis Jadi Link lh3 & Tersimpan ke Google Sheets) -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider">
+              Foto Produk <span class="text-blue-500 font-bold normal-case text-[11px]">(Opsional - Otomatis Link lh3)</span>
+            </label>
+            <span id="prod-upload-status-badge" class="text-[10px] text-gray-400 font-medium">Bisa dikosongkan</span>
+          </div>
+
+          <!-- Hidden storage inputs -->
+          <input type="hidden" id="prod-image-url">
+          <input type="hidden" id="prod-image-base64">
+          <input type="file" id="prod-image-file" accept="image/*" class="hidden" onchange="window.DimzzApp.handleProductImageUpload(this)">
+
+          <!-- Upload Dropzone / Preview Box -->
+          <div id="prod-image-dropzone" onclick="document.getElementById('prod-image-file').click()" 
+               class="border-2 border-dashed border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl p-3.5 text-center cursor-pointer transition bg-gray-50/50 dark:bg-gray-800/40 group">
+            
+            <!-- Empty state (default) -->
+            <div id="prod-image-empty-view" class="flex flex-col items-center justify-center py-2 space-y-1.5">
+              <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition shadow-sm">
+                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+              </div>
+              <div class="text-xs font-bold text-gray-700 dark:text-gray-200">
+                Pilih atau Tarik Foto Produk ke Sini
+              </div>
+              <p class="text-[11px] text-gray-400">
+                Format: JPG, PNG, WEBP &bull; Otomatis link <strong class="text-blue-500">lh3</strong> &amp; simpan ke Google Sheets
+              </p>
+            </div>
+
+            <!-- Preview state (when photo uploaded or exists) -->
+            <div id="prod-image-preview-view" class="hidden items-center gap-3 text-left">
+              <div class="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-blue-500 shadow-sm shrink-0 bg-white">
+                <img id="prod-image-preview-img" src="" alt="Preview" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <i class="fa-solid fa-circle-check"></i> Foto Siap (Format Link Google lh3)
+                </div>
+                <div id="prod-image-preview-url" class="text-[10px] font-mono text-gray-500 truncate mt-0.5">
+                  https://lh3.googleusercontent.com/...
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <button type="button" onclick="event.stopPropagation(); document.getElementById('prod-image-file').click();" class="text-[11px] font-bold text-blue-600 hover:underline">
+                    Ganti Foto
+                  </button>
+                  <span class="text-gray-300">|</span>
+                  <button type="button" onclick="event.stopPropagation(); window.DimzzApp.clearProductImageUpload();" class="text-[11px] font-bold text-rose-500 hover:underline">
+                    Hapus (Tanpa Foto)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Warna Kartu Menu</label>
+            <select id="prod-card-color" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+              <option value="crypto-card-1">1. Orange (Bitcoin style)</option>
+              <option value="crypto-card-2">2. Charcoal (Ethereum style)</option>
+              <option value="crypto-card-3">3. Emerald Green (Tether style)</option>
+              <option value="crypto-card-4">4. Ocean Blue (Ripple style)</option>
+              <option value="crypto-card-5">5. Slate Grey (Litecoin style)</option>
+              <option value="crypto-card-6">6. Cyan Aqua (Cardano style)</option>
+              <option value="crypto-card-7">7. Deep Black (EOS style)</option>
+              <option value="crypto-card-8">8. Tangerine (Monero style)</option>
+              <option value="crypto-card-9">9. Lime Green (Tezos style)</option>
+              <option value="crypto-card-10">10. Mint Green (NEM style)</option>
+              <option value="crypto-card-11">11. Apple Green (NEO style)</option>
+              <option value="crypto-card-12">12. Cobalt Blue (Dash style)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Badge Tag</label>
+            <input type="text" id="prod-tag" placeholder="Bestseller, Favorit..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+            Deskripsi Produk / Catatan (Sesuai Kolom 'desc' di Google Sheets)
+          </label>
+          <textarea id="prod-desc" rows="2" placeholder="Catatan rasa, deskripsi menu untuk landing page &amp; Google Sheets..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md mt-4">
+          Simpan Produk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. STOK OPNAME MODAL -->
+  <div id="modal-stock-opname" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white dark:bg-[#131b2e] rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800 mb-4">
+        <h3 class="font-extrabold text-gray-900 dark:text-white text-base">Stok Opname & Koreksi</h3>
+        <button onclick="window.DimzzApp.closeModal('modal-stock-opname')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <input type="hidden" id="opname-sku">
+
+      <div class="space-y-4">
+        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
+          <div class="text-xs text-gray-400">Produk Dipilih:</div>
+          <div id="opname-name" class="font-bold text-gray-900 dark:text-white text-sm">Nama Barang</div>
+          <div class="text-xs text-gray-500 mt-1">Stok di Sistem: <span id="opname-system-stock" class="font-bold text-gray-800 dark:text-gray-200 font-mono">0</span></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Jumlah Fisik Dihitung Nyata (Real)</label>
+          <input type="number" id="opname-physical-count" min="0" class="w-full bg-gray-50 dark:bg-gray-800 text-sm font-bold p-3 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-gray-500">Selisih Stok:</span>
+            <span id="opname-diff-display" class="font-mono font-bold">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Nilai Selisih (Rupiah):</span>
+            <span id="opname-diff-value" class="font-mono font-bold">Rp 0</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alasan Penyesuaian</label>
+          <select id="opname-reason" class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+            <option value="Koreksi Stok Fisik Rutin">Koreksi Stok Fisik Rutin</option>
+            <option value="Barang Rusak / Kadaluarsa">Barang Rusak / Kadaluarsa (Expense)</option>
+            <option value="Barang Hilang / Selisih Hitung">Barang Hilang / Selisih Hitung (Expense)</option>
+            <option value="Koreksi Salah Input Data">Koreksi Salah Input Data</option>
+            <option value="Bonus Supplier / Kelebihan">Bonus Supplier / Kelebihan</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Catatan Tambahan</label>
+          <input type="text" id="opname-notes" placeholder="Keterangan..." class="w-full bg-gray-50 dark:bg-gray-800 text-xs p-2.5 rounded-xl border border-gray-200 dark:border-gray-700">
+        </div>
+
+        <button onclick="window.DimzzApp.submitStockOpnameFromForm()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl transition shadow-md">
+          Simpan & Terapkan Penyesuaian
+        </button>
+      </div>
+    </div>
+  </div>

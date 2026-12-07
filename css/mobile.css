@@ -1,0 +1,157 @@
+/* DimzzERP Mobile & Responsive Stylesheet */
+
+/* Hide scrollbars but keep horizontal scroll functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Mobile Bottom Navigation & Responsive Breakpoints (Khusus Layar / Screen, Tidak Aktif saat Print) */
+@media screen and (max-width: 768px) {
+  /* Sembunyikan Sidebar Desktop Secara Total di HP */
+  .dimzz-sidebar {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background-color: var(--sidebar-bg);
+    z-index: 50;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 6px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-bottom-nav .dimzz-nav-btn {
+    width: 48px;
+    height: 48px;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--sidebar-text);
+  }
+
+  .mobile-bottom-nav .dimzz-nav-btn i {
+    font-size: 16px;
+  }
+
+  .mobile-bottom-nav .dimzz-nav-btn .nav-label {
+    display: block !important;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .mobile-bottom-nav .dimzz-nav-btn.active {
+    background-color: var(--sidebar-active);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+  }
+
+  .mobile-bottom-nav #btn-bottom-logout {
+    color: #fb7185;
+  }
+
+  .mobile-bottom-nav #btn-bottom-logout:hover,
+  .mobile-bottom-nav #btn-bottom-logout:active {
+    background-color: rgba(244, 63, 94, 0.2);
+    color: #fda4af;
+  }
+
+  .mobile-bottom-nav #btn-bottom-login {
+    color: #60a5fa;
+  }
+
+  .main-content-wrapper {
+    padding-bottom: 96px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  /* Kartu Menu Crypto & Foto Produk Ringkas di Layar HP */
+  .crypto-card-base {
+    min-height: 148px !important;
+    padding: 15px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .product-thumb-box {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+  }
+
+  .crypto-wave-silhouette {
+    height: 62px !important;
+  }
+}
+
+/* Penyesuaian Foto Produk di Layar Tablet (641px - 1024px) */
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+  .product-thumb-box {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+  .dimzz-nav-btn .nav-label {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .consumer-cart-pill {
+    bottom: 74px !important;
+    left: 14px !important;
+    right: 14px !important;
+    padding: 10px 16px !important;
+    border-radius: 16px !important;
+    z-index: 45 !important;
+    justify-content: space-between !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.6) !important;
+  }
+}
+
+/* Pastikan navigasi mobile & floating pill tidak pernah ikut tercetak saat Print */
+@media print {
+  .mobile-bottom-nav,
+  nav.mobile-bottom-nav,
+  .dimzz-sidebar,
+  .consumer-cart-pill {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .main-content-wrapper {
+    padding: 0 !important;
+  }
+}
